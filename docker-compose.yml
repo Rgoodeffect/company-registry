@@ -24,9 +24,17 @@ services:
       secrets: [extra_ca]
     restart: unless-stopped
     env_file: .env
+    environment:
+      # المرفقات في volume خارج جذر الويب؛ Nginx لا يصل إليها أبداً
+      STORAGE_DIR: /data/uploads
+      CLAMAV_HOST: ${CLAMAV_HOST:-clamav}
     depends_on:
       db:
         condition: service_healthy
+      clamav:
+        condition: service_started
+    volumes:
+      - uploads:/data/uploads
     read_only: true
     tmpfs: [/tmp]
     security_opt: ["no-new-privileges:true"]
@@ -36,6 +44,15 @@ services:
       timeout: 3s
       retries: 10
     networks: [backend, frontend]
+
+  # ماسح الفيروسات. يحتاج اتصالاً خارجياً لتحديث التواقيع (freshclam) ونحو 1.5–3 GB من الذاكرة.
+  # حتى يجهز (دقيقة أو أكثر عند أول تشغيل) يرد رفع الملفات بـ 503 بدلاً من قبول ملف غير مفحوص.
+  clamav:
+    image: clamav/clamav:1.4
+    restart: unless-stopped
+    volumes:
+      - clamdb:/var/lib/clamav
+    networks: [backend, updates]
 
   nginx:
     image: nginx:1.27-alpine
@@ -56,6 +73,8 @@ services:
 
 volumes:
   pgdata:
+  uploads:
+  clamdb:
 
 secrets:
   # شهادة CA إضافية لوقت البناء فقط (اختيارية). اتركها فارغة إن لم يوجد وكيل TLS.
@@ -66,3 +85,5 @@ networks:
   backend:
     internal: true
   frontend:
+  # شبكة خروج لتحديث تواقيع ClamAV فقط
+  updates:

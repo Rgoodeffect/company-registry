@@ -8,3 +8,6 @@ deploy/nginx/certs/*.pem
 .pytest_cache/
 node_modules/
 dist/
+
+# المرفقات المحلية في التطوير
+backend/var/

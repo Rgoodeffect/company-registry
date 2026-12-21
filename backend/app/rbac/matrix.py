@@ -26,6 +26,7 @@ PERMISSIONS: dict[str, str] = {
     "documents.view": "عرض المستندات وتنزيلها",
     "documents.upload": "رفع مستند أو إصدار جديد منه",
     "documents.verify": "التحقق من مستند أو رفضه",
+    "documents.delete": "حذف مستند (حذف منطقي؛ الإصدارات المرفوعة لا تُحذف)",
     # الطلبات
     "requests.view": "عرض طلبات التسجيل",
     "requests.create": "إنشاء طلب تسجيل وتعديله",
@@ -56,7 +57,7 @@ ROLES: dict[str, dict] = {
     "department_manager": {
         "name_ar": "مدير الإدارة",
         "permissions": _VIEW_ALL + ["users.view", "settings.business", "requests.assign", "requests.suspend",
-                                    "companies.delete",
+                                    "companies.delete", "documents.delete",
                                     "reports.export", "audit.view", "categories.manage",
                                     "document_types.manage", "certificates.download"],
     },
@@ -89,6 +90,7 @@ ROLES: dict[str, dict] = {
 # أزواج صلاحيات لا تُجمع في دور واحد (يُختبر في الاختبارات)
 INCOMPATIBLE = [
     ("companies.create", "companies.verify"),
+    ("documents.upload", "documents.verify"),
     ("requests.create", "requests.review"),
     ("requests.review", "requests.approve"),
     ("requests.approve", "certificates.issue"),
@@ -129,4 +131,13 @@ INITIAL_CATEGORIES: list[dict] = [
     {"code": "training", "name_ar": "التدريب", "origin": "inventory"},
     {"code": "inspection", "name_ar": "التفتيش", "origin": "inventory"},
     {"code": "family_services", "name_ar": "الخدمات العائلية", "origin": "prompt"},
+]
+
+# أنواع المستندات الأولية: فقط ما ذُكر صراحة في ملاحظات الجرد («عدا الرخصة»، «رخصة / وسجل تجاري»،
+# «سارية الصلاحية»). بقية الأنواع، وقائمة المستندات المطلوبة لكل تصنيف، تضيفها الإدارة (قرار إداري §4.4).
+INITIAL_DOCUMENT_TYPES: list[dict] = [
+    {"code": "commercial_register", "name_ar": "السجل التجاري", "origin": "inventory", "has_expiry": True,
+     "has_number": True},
+    {"code": "license", "name_ar": "الرخصة", "origin": "inventory", "has_expiry": True, "has_number": True,
+     "description_ar": "وردت في الجرد بلفظ «الرخصة» دون تحديد نوعها؛ تُسمّى بدقة بقرار إداري"},
 ]

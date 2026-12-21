@@ -12,6 +12,6 @@ def local_tz() -> ZoneInfo:
     return ZoneInfo(get_settings().timezone)
 
 
-def today_local():
-    """تاريخ اليوم بتوقيت طرابلس — يُستخدم لحساب الصلاحيات لاحقاً."""
-    return datetime.now(local_tz()).date()
+def today_local(now: datetime | None = None):
+    """تاريخ اليوم بتوقيت طرابلس، أساس حساب حالات المستندات والصلاحيات."""
+    return (now or datetime.now(UTC)).astimezone(local_tz()).date()

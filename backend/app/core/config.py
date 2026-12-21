@@ -27,6 +27,15 @@ class Settings(BaseSettings):
     password_min_length: int = Field(12, ge=10)
 
     timezone: str = "Africa/Tripoli"
+
+    # التخزين: خارج جذر الويب دائماً، ولا يُقدَّم إلا عبر الواجهة البرمجية بعد التحقق من الصلاحية
+    storage_backend: Literal["local"] = "local"
+    storage_dir: str = "./var/uploads"
+    # فحص الفيروسات (clamd عبر TCP). في الإنتاج إلزامي ما لم يُعطَّل صراحة بـ ALLOW_UNSCANNED_UPLOADS
+    clamav_host: str | None = None
+    clamav_port: int = 3310
+    clamav_timeout_seconds: float = Field(30, gt=0)
+    allow_unscanned_uploads: bool = False
     cors_origins: list[str] = []
 
     @model_validator(mode="after")
@@ -38,6 +47,8 @@ class Settings(BaseSettings):
                 raise ValueError("COOKIE_SECURE must be true in production")
             if self.database_url.startswith("sqlite"):
                 raise ValueError("SQLite is not allowed in production; use PostgreSQL")
+            if not self.clamav_host and not self.allow_unscanned_uploads:
+                raise ValueError("CLAMAV_HOST must be set in production (or ALLOW_UNSCANNED_UPLOADS=true, not recommended)")
         return self
 
 

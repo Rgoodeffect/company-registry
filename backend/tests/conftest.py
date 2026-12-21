@@ -61,6 +61,8 @@ def _fresh_database(tmp_path: Path) -> str:
 def db_url(tmp_path, monkeypatch) -> str:
     url = _fresh_database(tmp_path)
     monkeypatch.setenv("DATABASE_URL", url)
+    monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "uploads"))
+    monkeypatch.delenv("CLAMAV_HOST", raising=False)
     get_settings.cache_clear()
     db_session.reset_engine()
     with db_session.new_session() as db:

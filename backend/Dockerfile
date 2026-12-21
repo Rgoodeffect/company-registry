@@ -15,7 +15,8 @@ COPY alembic.ini ./
 COPY alembic ./alembic
 COPY app ./app
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod 0755 /usr/local/bin/docker-entrypoint.sh
+RUN chmod 0755 /usr/local/bin/docker-entrypoint.sh \
+    && mkdir -p /data/uploads && chown app:app /data/uploads && chmod 0750 /data/uploads
 USER app
 EXPOSE 8000
 ENTRYPOINT ["docker-entrypoint.sh"]

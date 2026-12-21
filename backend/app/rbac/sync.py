@@ -4,8 +4,8 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Category, Permission, Role, SystemSetting
-from app.rbac.matrix import DEFAULT_SETTINGS, INITIAL_CATEGORIES, PERMISSIONS, ROLES
+from app.models import Category, DocumentType, Permission, Role, SystemSetting
+from app.rbac.matrix import DEFAULT_SETTINGS, INITIAL_CATEGORIES, INITIAL_DOCUMENT_TYPES, PERMISSIONS, ROLES
 
 
 def sync_rbac(db: Session) -> None:
@@ -32,4 +32,9 @@ def sync_rbac(db: Session) -> None:
         if spec["code"] not in existing:  # لا تُستبدل تعديلات الإدارة ولا يُعاد ما حُذف
             db.add(Category(code=spec["code"], name_ar=spec["name_ar"], origin=spec["origin"],
                             sort_order=(i + 1) * 10))
+    existing_types = {t.code for t in db.scalars(select(DocumentType))}
+    for i, spec in enumerate(INITIAL_DOCUMENT_TYPES):
+        if spec["code"] not in existing_types:
+            db.add(DocumentType(**spec, allowed_mime=["application/pdf", "image/jpeg", "image/png"],
+                                sort_order=(i + 1) * 10))
     db.commit()

@@ -45,8 +45,16 @@ def test_production_guards(overrides, monkeypatch):
 def test_production_valid_config(monkeypatch):
     monkeypatch.delenv("COOKIE_SECURE", raising=False)
     s = Settings(_env_file=None, app_env="production", secret_key="x" * 40,
-                 database_url="postgresql+psycopg://u:p@h/d")
+                 database_url="postgresql+psycopg://u:p@h/d", clamav_host="clamav")
     assert s.cookie_secure is True
+
+
+def test_production_requires_virus_scanner_unless_explicitly_waived(monkeypatch):
+    monkeypatch.delenv("COOKIE_SECURE", raising=False)
+    base = {"app_env": "production", "secret_key": "x" * 40, "database_url": "postgresql+psycopg://u:p@h/d"}
+    with pytest.raises(ValidationError, match="CLAMAV_HOST"):
+        Settings(_env_file=None, **base)
+    assert Settings(_env_file=None, allow_unscanned_uploads=True, **base).clamav_host is None
 
 
 def test_docs_disabled_in_production(monkeypatch, db_url):
@@ -57,6 +65,7 @@ def test_docs_disabled_in_production(monkeypatch, db_url):
     monkeypatch.setenv("SECRET_KEY", "y" * 40)
     monkeypatch.setenv("COOKIE_SECURE", "true")
     monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://u:p@localhost/never-used")
+    monkeypatch.setenv("CLAMAV_HOST", "clamav")
     get_settings.cache_clear()
     from app.main import create_app
     with TestClient(create_app()) as c:
