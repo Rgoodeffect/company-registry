@@ -118,3 +118,82 @@ def test_concurrent_requests_for_same_company_one_wins(db_url, app, make_user):
         codes.append(cl.post("/api/requests", json={"company_id": co["id"]}).status_code)
     assert _run_parallel(5, create) == []
     assert sorted(codes) == [201, 409, 409, 409, 409], codes
+
+
+# ---------- الشهادات ----------
+
+@pytest.fixture
+def cert_env(as_role, db):
+    from tests.test_certificates import configure
+    roles = {r: as_role(r) for r in ("registration_clerk", "document_reviewer", "approver", "department_manager",
+                                     "certificate_issuer")}
+    configure(roles["department_manager"])
+    return roles
+
+
+def _approved(db, roles, name, requirement=False):
+    from tests.test_certificates import approved_request
+    return approved_request(db, roles["registration_clerk"], roles["document_reviewer"], roles["approver"],
+                            roles["department_manager"], name=name, requirement=requirement)
+
+
+def test_concurrent_certificate_serials_unique_and_gapless(app, db, cert_env):
+    """8 إصدارات متوازية لطلبات مختلفة: أرقام متسلسلة فريدة ومتتالية."""
+    from app.core.time import today_local
+    from app.models import Certificate
+    from tests.conftest import login
+    names = ["الفجر", "الصحراء", "المتوسط", "الأطلس", "الجبل الأخضر", "سرت الكبرى", "غدامس", "فزان"]
+    reqs = [_approved(db, cert_env, f"مؤسسة {n} للتوريدات", requirement=(i == 0)) for i, n in enumerate(names)]
+    serials = []
+
+    def go(i):
+        c = TestClient(app)
+        login(c, "certificate-issuer")
+        r = c.post("/api/certificates", json={"request_id": reqs[i]["id"], "version": reqs[i]["version"]})
+        assert r.status_code == 201, r.text
+        serials.append(r.json()["serial_no"])
+    assert _run_parallel(8, go) == []
+    year = today_local().year
+    assert sorted(serials) == [f"LJOC-REG-{year}-{n:06d}" for n in range(1, 9)]
+    with db_session.new_session() as s:
+        assert s.query(Certificate).count() == 8
+
+
+def test_concurrent_double_issuance_of_same_request_issues_once(app, db, cert_env):
+    from app.models import Certificate
+    from tests.conftest import login
+    req = _approved(db, cert_env, "شركة الإصدار المزدوج", requirement=True)
+    codes = []
+
+    def go(_):
+        c = TestClient(app)
+        login(c, "certificate-issuer")
+        codes.append(c.post("/api/certificates", json={"request_id": req["id"], "version": req["version"]}
+                            ).status_code)
+    assert _run_parallel(4, go) == []
+    assert sorted(codes) == [201, 409, 409, 409]
+    with db_session.new_session() as s:
+        assert s.query(Certificate).count() == 1
+
+
+def test_concurrent_revoke_and_replace_only_one_wins(app, db, cert_env):
+    from app.models import Certificate
+    from tests.conftest import login
+    from tests.test_certificates import REASON
+    issuer = cert_env["certificate_issuer"]
+    req = _approved(db, cert_env, "شركة السباق", requirement=True)
+    cert = issuer.post("/api/certificates", json={"request_id": req["id"], "version": req["version"]}).json()
+    codes = []
+
+    def go(i):
+        c = TestClient(app)
+        login(c, "certificate-issuer")
+        action = "revoke" if i % 2 else "replace"
+        codes.append((action, c.post(f"/api/certificates/{cert['id']}/{action}",
+                                     json={"version": cert["version"], "reason": REASON}).status_code))
+    assert _run_parallel(4, go) == []
+    assert len([c for _, c in codes if c in (200, 201)]) == 1, codes
+    assert all(c == 409 for _, c in codes if c not in (200, 201)), codes
+    with db_session.new_session() as s:
+        statuses = sorted(c.status for c in s.query(Certificate))
+        assert statuses in (["revoked"], ["issued", "replaced"])

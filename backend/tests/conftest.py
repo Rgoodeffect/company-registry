@@ -63,6 +63,7 @@ def db_url(tmp_path, monkeypatch) -> str:
     monkeypatch.setenv("DATABASE_URL", url)
     monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "uploads"))
     monkeypatch.delenv("CLAMAV_HOST", raising=False)
+    monkeypatch.setenv("PUBLIC_BASE_URL", "https://registry.test")
     get_settings.cache_clear()
     db_session.reset_engine()
     with db_session.new_session() as db:

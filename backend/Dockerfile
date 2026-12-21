@@ -1,7 +1,10 @@
 # syntax=docker/dockerfile:1
 FROM python:3.13-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 TZ=Africa/Tripoli
-RUN apt-get update && apt-get install -y --no-install-recommends tzdata && rm -rf /var/lib/apt/lists/* \
+# Pango/HarfBuzz لتشكيل النص العربي في ملفات الشهادات (WeasyPrint)، وخط Amiri العربي
+RUN apt-get update && apt-get install -y --no-install-recommends tzdata libpango-1.0-0 libpangoft2-1.0-0 \
+        libharfbuzz-subset0 fonts-hosny-amiri fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --home /app app
 WORKDIR /app
 COPY requirements.txt .

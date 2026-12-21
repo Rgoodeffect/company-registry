@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm.exc import StaleDataError
 
-from app.api.routes import (audit, auth, categories, companies, document_types, documents, duplicates, health,
+from app.api.routes import (audit, auth, categories, certificates, companies, document_types, documents, duplicates, health,
                             requests, settings, users)
 from app.core.config import get_settings
 
@@ -71,7 +71,7 @@ def create_app() -> FastAPI:
 
     for r in (health.router, auth.router, users.router, audit.router, settings.router, categories.router,
               companies.router, duplicates.router, document_types.router, documents.router,
-              requests.router):
+              requests.router, certificates.router, certificates.verify_router):
         app.include_router(r, prefix="/api")
     return app
 

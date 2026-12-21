@@ -9,9 +9,12 @@ from app.api.schemas import SettingIn, SettingOut
 from app.db.session import get_db
 from app.models import SystemSetting, User
 from app.services import audit
+from app.services.certificates import validate_serial_format
 
 router = APIRouter(prefix="/settings", tags=["الإعدادات"])
-REASON_REQUIRED = {"workflow.enforce_separation_of_duties"}
+# إعدادات قرارها إداري: تغييرها يتطلب سبباً موثقاً (رقم القرار مثلاً) يُحفظ في سجل التدقيق
+REASON_REQUIRED = {"workflow.enforce_separation_of_duties", "certificate.validity_months",
+                   "certificate.serial_format", "certificate.statement_ar", "certificate.verification_scope"}
 
 
 def _validate(key: str, value):
@@ -20,8 +23,15 @@ def _validate(key: str, value):
         if value is not None and (not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= 120):
             raise ValueError("مدة الصلاحية عدد صحيح من 1 إلى 120 شهراً، أو فارغة")
     elif key == "certificate.serial_format":
-        if value is not None and (not isinstance(value, str) or "{seq" not in value or len(value) > 64):
-            raise ValueError("الصيغة نص لا يتجاوز 64 حرفاً ويحتوي {seq}، أو فارغة")
+        if value is not None:
+            validate_serial_format(value)
+    elif key == "certificate.statement_ar":
+        if value is not None and (not isinstance(value, str) or len(value.strip()) > 1000):
+            raise ValueError("النص لا يتجاوز 1000 حرف، أو فارغ")
+        value = value.strip() or None if isinstance(value, str) else value
+    elif key == "certificate.verification_scope":
+        if value not in ("authenticated", "anonymous"):
+            raise ValueError("القيمة authenticated أو anonymous")
     elif key == "alerts.thresholds_days":
         if (not isinstance(value, list) or not value or len(value) > 10
                 or any(not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= 365 for v in value)

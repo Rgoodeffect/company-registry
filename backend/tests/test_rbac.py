@@ -45,7 +45,8 @@ ENDPOINTS = [
                             "temporary_password": "Temp-Passw0rd-2026", "roles": ["auditor"]}, "users.manage"),
     ("GET", "/api/audit-logs", None, "audit.view"),
     ("GET", "/api/audit-logs/verify", None, "audit.view"),
-    ("PUT", "/api/settings/certificate.validity_months", {"value": 12}, "settings.business"),
+    ("PUT", "/api/settings/certificate.validity_months", {"value": 12, "reason": "قرار إداري رقم 1/2026"},
+     "settings.business"),
     ("PUT", "/api/settings/uploads.max_size_mb", {"value": 20}, "settings.system"),
 ]
 

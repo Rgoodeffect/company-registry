@@ -13,9 +13,10 @@ from app.api.schemas_request import (ActionIn, AssignIn, ChecklistAdd, Checklist
                                      RequestCreate, RequestOut, RequestPage, RequestSummary, RequestUpdate)
 from app.core.time import utcnow
 from app.db.session import get_db
-from app.models import Company, RegistrationRequest, RequestChecklistItem, User
+from app.models import Certificate, Company, RegistrationRequest, RequestChecklistItem, User
 from app.models.request import ACTIVE_STATUSES
 from app.services import audit
+from app.services import certificates as certsvc
 from app.services import documents as docsvc
 from app.services import workflow as wf
 
@@ -71,7 +72,16 @@ def out(db: Session, r: RegistrationRequest, user: User) -> RequestOut:
         items.append(io)
     o.checklist = items
     o.allowed_actions = wf.allowed_actions(db, r, user)
-    o.readiness_problems = wf.readiness_problems(db, r) if r.status in ("under_review", "complete") else []
+    if r.status in ("under_review", "complete"):
+        o.readiness_problems = wf.readiness_problems(db, r)
+    elif r.status == "approved":
+        o.readiness_problems = certsvc.issuance_problems(db, r)
+    else:
+        o.readiness_problems = []
+    o.certificates = [{"id": c.id, "serial_no": c.serial_no, "status": certsvc.display_status(c),
+                       "status_ar": certsvc.STATUS_LABELS_AR[certsvc.display_status(c)]}
+                      for c in db.scalars(select(Certificate).where(Certificate.request_id == r.id)
+                                          .order_by(Certificate.issued_at))]
     o.separation_enforced = wf.separation_enforced(db)
     return o
 
@@ -169,6 +179,8 @@ def do_action(request_id: uuid.UUID, action: str, body: ActionIn, request: Reque
               user: User = Depends(require("requests.view"))):
     if action not in wf.ACTIONS:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "إجراء غير معروف")
+    if action == "issue_certificate":
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "يُصدر الطلب عبر POST /api/certificates")
     req = _get(db, request_id)
     _check_version(req, body.version)
     try:
@@ -219,11 +231,11 @@ def assign(request_id: uuid.UUID, body: AssignIn, request: Request, db: Session 
     req = _get(db, request_id)
     _check_version(req, body.version)
     duty = wf.STAGE_DUTY.get(req.status)
-    if duty not in ("review", "approve") and body.user_id is not None:
-        raise HTTPException(status.HTTP_409_CONFLICT, "يُسند الطلب في مرحلة المراجعة أو الاعتماد فقط")
+    if duty not in wf.STAGE_PERMISSION and body.user_id is not None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "يُسند الطلب في مرحلة المراجعة أو الاعتماد أو الإصدار فقط")
     if body.user_id is not None:
         target = db.get(User, body.user_id)
-        perm = {"review": "requests.review", "approve": "requests.approve"}[duty]
+        perm = wf.STAGE_PERMISSION[duty]
         if target is None or not target.is_active or target.deleted_at is not None:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "المستخدم غير موجود أو معطّل")
         if perm not in target.permission_codes:

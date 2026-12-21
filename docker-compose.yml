@@ -28,6 +28,8 @@ services:
       # المرفقات في volume خارج جذر الويب؛ Nginx لا يصل إليها أبداً
       STORAGE_DIR: /data/uploads
       CLAMAV_HOST: ${CLAMAV_HOST:-clamav}
+      # عنوان المنظومة المطبوع في رمز QR على الشهادات
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://${SERVER_NAME:-registry.local}}
     depends_on:
       db:
         condition: service_healthy

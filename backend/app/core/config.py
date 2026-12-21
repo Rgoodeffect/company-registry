@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     clamav_timeout_seconds: float = Field(30, gt=0)
     allow_unscanned_uploads: bool = False
     cors_origins: list[str] = []
+    # العنوان العام للمنظومة كما يراه المستخدم؛ يُطبع في رمز QR للتحقق من الشهادة، مثل https://registry.local
+    public_base_url: str | None = Field(None, pattern=r"^https?://[A-Za-z0-9.\-]+(:[0-9]+)?(/[A-Za-z0-9._~\-/]*)?$")
 
     @model_validator(mode="after")
     def _production_guards(self) -> "Settings":

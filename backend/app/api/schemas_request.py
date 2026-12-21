@@ -92,6 +92,13 @@ class RequestSummary(BaseModel):
     version: int
 
 
+class CertificateRef(BaseModel):
+    id: uuid.UUID
+    serial_no: str
+    status: str
+    status_ar: str
+
+
 class RequestOut(RequestSummary):
     notes: str | None
     decision_note: str | None
@@ -102,6 +109,7 @@ class RequestOut(RequestSummary):
     allowed_actions: list[str] = []
     readiness_problems: list[str] = []
     separation_enforced: bool = True
+    certificates: list[CertificateRef] = []
 
 
 class RequestPage(BaseModel):

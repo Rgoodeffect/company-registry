@@ -139,6 +139,10 @@ def test_state_machine_every_action_from_every_status(superuser, clerk, reviewer
     db.commit()
     for action in wf.ACTIONS:
         cur = superuser.get(f"/api/requests/{req['id']}").json()
+        if action == "issue_certificate":  # له مسار خاص (POST /api/certificates)؛ يُختبر في test_certificates
+            assert superuser.post(f"/api/requests/{req['id']}/actions/{action}",
+                                  json={"version": cur["version"]}).status_code == 400
+            continue
         allowed = wf.find_transition(action, status) is not None
         res = superuser.post(f"/api/requests/{req['id']}/actions/{action}",
                              json={"version": cur["version"], "comment": "اختبار الانتقال"})

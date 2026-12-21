@@ -1,6 +1,6 @@
 """آلة حالات طلب التسجيل وفصل المهام على مستوى الطلب الواحد.
 
-جديد → قيد المراجعة → (نواقص ⇄ قيد المراجعة) → مستوفٍ → معتمد → شهادة صادرة (المرحلة 5)
+جديد → قيد المراجعة → (نواقص ⇄ قيد المراجعة) → مستوفٍ → معتمد → شهادة صادرة
              ↘ مرفوض                    ↘ مرفوض (أو إعادة للمراجعة)
 أي حالة نشطة → موقوف → عودة إلى الحالة السابقة بقرار موثق
 """
@@ -29,7 +29,8 @@ ACTION_LABELS_AR = {
     "create": "إنشاء الطلب", "submit": "إحالة للمراجعة", "mark_deficient": "تسجيل نواقص",
     "mark_complete": "مستوفٍ", "return_to_review": "إعادة للمراجعة", "approve": "اعتماد", "reject": "رفض",
     "suspend": "إيقاف", "resume": "استئناف", "assign": "إسناد", "checklist": "تحديث قائمة التحقق",
-    "update": "تعديل",
+    "update": "تعديل", "issue_certificate": "إصدار الشهادة", "replace_certificate": "استبدال الشهادة",
+    "revoke_certificate": "إلغاء الشهادة",
 }
 DOC_OK = ("valid", "expiring_soon")
 
@@ -53,6 +54,8 @@ TRANSITIONS: list[Transition] = [
     Transition("return_to_review", "complete", "under_review", "requests.approve", "approve", True),
     Transition("approve", "complete", "approved", "requests.approve", "approve"),
     Transition("reject", "complete", "rejected", "requests.approve", "approve", True),
+    # التنفيذ عبر POST /api/certificates لأنه ينشئ الشهادة وملفها في المعاملة نفسها
+    Transition("issue_certificate", "approved", "certificate_issued", "certificates.issue", "issue"),
     *[Transition("suspend", s, "suspended", "requests.suspend", "manage", True)
       for s in ACTIVE_STATUSES if s != "suspended"],
     Transition("resume", "suspended", None, "requests.suspend", "manage", True),
@@ -64,9 +67,11 @@ CONFLICTS: dict[str, set[str]] = {
     "create": {"review", "approve"},
     "review": {"create"},
     "approve": {"create", "review"},
-    "issue": {"approve"},  # من اعتمد لا يصدر الشهادة (المرحلة 5)
+    "issue": {"approve"},  # من اعتمد لا يصدر الشهادة ولا يستبدلها
 }
-STAGE_DUTY = {"new": "create", "deficient": "create", "under_review": "review", "complete": "approve"}
+STAGE_DUTY = {"new": "create", "deficient": "create", "under_review": "review", "complete": "approve",
+              "approved": "issue"}
+STAGE_PERMISSION = {"review": "requests.review", "approve": "requests.approve", "issue": "certificates.issue"}
 
 
 class WorkflowError(Exception):
@@ -94,7 +99,7 @@ def separation_problem(db: Session, req: RegistrationRequest, user: User, duty: 
     done = duties_of(req, user.id) & CONFLICTS[duty]
     if not done:
         return None
-    labels = {"create": "الإدخال", "review": "المراجعة", "approve": "الاعتماد"}
+    labels = {"create": "الإدخال", "review": "المراجعة", "approve": "الاعتماد", "issue": "الإصدار"}
     what = "، ".join(labels[d] for d in sorted(done))
     if third_person:
         return f"فصل المهام: لا يجوز إسناد الطلب إلى هذا المستخدم لأنه تولى {what} فيه"
@@ -102,7 +107,7 @@ def separation_problem(db: Session, req: RegistrationRequest, user: User, duty: 
 
 
 def assignment_problem(req: RegistrationRequest, user: User, duty: str) -> str | None:
-    if duty in ("review", "approve") and req.assigned_to and req.assigned_to != user.id:
+    if duty in STAGE_PERMISSION and req.assigned_to and req.assigned_to != user.id:
         return "الطلب مسند إلى موظف آخر"
     return None
 

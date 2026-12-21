@@ -9,3 +9,5 @@ argon2-cffi==25.1.0
 pyjwt==2.15.1
 psycopg[binary]==3.3.10
 python-multipart==0.0.37
+weasyprint==70.0
+segno==1.6.6

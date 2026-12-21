@@ -106,7 +106,17 @@ DEFAULT_SETTINGS: dict[str, dict] = {
     },
     "certificate.serial_format": {
         "value": None, "scope": "business",
-        "description_ar": "صيغة الرقم المتسلسل للشهادة. فارغة حتى تُعتمد.",
+        "description_ar": "صيغة الرقم المتسلسل للشهادة، مثل LJOC-REG-{year}-{seq:06d}. فارغة حتى تُعتمد؛ "
+                          "الإصدار ممنوع قبل ضبطها. وجود {year} يعني أن العدّ يبدأ من جديد كل سنة.",
+    },
+    "certificate.statement_ar": {
+        "value": None, "scope": "business",
+        "description_ar": "النص الرسمي المطبوع في متن الشهادة كما تعتمده الإدارة. إن بقي فارغاً تُطبع البيانات فقط.",
+    },
+    "certificate.verification_scope": {
+        "value": "authenticated", "scope": "business",
+        "description_ar": "نطاق صفحة التحقق عبر QR: authenticated (لمستخدمي المنظومة فقط) أو anonymous (لأي حامل "
+                          "للرمز). تغييره يتطلب سبباً موثقاً.",
     },
     "alerts.thresholds_days": {
         "value": [90, 60, 30, 15, 7], "scope": "business",

@@ -17,15 +17,25 @@ def test_manager_sets_business_setting_with_validation_and_audit(as_role, users,
     m = as_role("department_manager")
     for bad in (0, 121, "12", 1.5, True):
         assert m.put("/api/settings/certificate.validity_months", json={"value": bad}).status_code == 422
-    r = m.put("/api/settings/certificate.validity_months", json={"value": 12})
+    # قرار إداري: لا يُقبل التغيير دون سبب موثق
+    assert m.put("/api/settings/certificate.validity_months", json={"value": 12}).status_code == 422
+    r = m.put("/api/settings/certificate.validity_months", json={"value": 12, "reason": "قرار المدير رقم 5/2026"})
     assert r.status_code == 200 and r.json()["value"] == 12
     entry = db.query(AuditLog).filter_by(action="setting.update").one()
-    assert entry.details == {"before": None, "after": 12}
+    assert entry.details == {"before": None, "after": 12, "reason": "قرار المدير رقم 5/2026"}
     r = m.put("/api/settings/alerts.thresholds_days", json={"value": [7, 30, 90]})
     assert r.json()["value"] == [90, 30, 7]
     assert m.put("/api/settings/alerts.thresholds_days", json={"value": [7, 7]}).status_code == 422
-    assert m.put("/api/settings/certificate.serial_format", json={"value": "LJOC-{year}-{seq:06d}"}).status_code == 200
-    assert m.put("/api/settings/certificate.serial_format", json={"value": "no placeholder"}).status_code == 422
+    reason = "قرار المدير رقم 5/2026"
+    assert m.put("/api/settings/certificate.serial_format",
+                 json={"value": "LJOC-{year}-{seq:06d}", "reason": reason}).status_code == 200
+    for bad in ("no placeholder", "{seq}{seq}", "A-{seq.__class__}", "A-{seq:6d}", "A {seq}", "{year}{year}{seq}",
+                "A-{seq:013d}", "x" * 65 + "{seq}", 5):
+        assert m.put("/api/settings/certificate.serial_format",
+                     json={"value": bad, "reason": reason}).status_code == 422, bad
+    for scope_value, code in (("anonymous", 200), ("public", 422), ("authenticated", 200)):
+        assert m.put("/api/settings/certificate.verification_scope",
+                     json={"value": scope_value, "reason": reason}).status_code == code
     assert m.put("/api/settings/unknown.key", json={"value": 1}).status_code == 404
 
 
