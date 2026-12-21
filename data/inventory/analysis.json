@@ -1,0 +1,1332 @@
+{
+ "total_lines_transcribed": 377,
+ "struck_lines": 4,
+ "active_records": 373,
+ "registered_inventory_records": 304,
+ "unregistered_list_records": 69,
+ "pages_with_records": {
+  "1": 19,
+  "2": 7,
+  "3": 15,
+  "4": 22,
+  "6": 21,
+  "7": 4,
+  "9": 23,
+  "11": 22,
+  "12": 22,
+  "14": 18,
+  "15": 19,
+  "16": 22,
+  "17": 5,
+  "18": 10,
+  "19": 9,
+  "20": 8,
+  "21": 6,
+  "22": 3,
+  "23": 8,
+  "24": 8,
+  "25": 10,
+  "26": 10,
+  "27": 9,
+  "28": 1,
+  "29": 5,
+  "30": 18,
+  "31": 24,
+  "32": 23,
+  "33": 6
+ },
+ "duplicate_scan_pages": {
+  "5": "3",
+  "8": "14 (مدارة)",
+  "10": "11",
+  "13": "9"
+ },
+ "by_heading_registered": {
+  "مقاولات": 84,
+  "شركات الاستيراد": 46,
+  "خدمات عامة": 36,
+  "خدمات نفطية (1)": 35,
+  "شركات الدعاية والإعلان والتدريب": 30,
+  "تأمين": 26,
+  "غير معنونة (③/②)": 22,
+  "الأمن والسلامة": 8,
+  "تقنية المعلومات": 8,
+  "شركات التفتيش": 5,
+  "خدمات نفطية (5)": 4
+ },
+ "by_activity_unregistered": {
+  "خدمات نفطية": 19,
+  "أستيراد": 12,
+  "خدمات عامة": 8,
+  "مقاولات": 7,
+  "تأمين": 6,
+  "تدريب": 5,
+  "تقنية معلومات": 4,
+  "دعاية وإعلان": 3,
+  "دعاية": 1,
+  "للمقاولات": 1,
+  "خدمات تموينية": 1,
+  "خدمات": 1,
+  "مقاولات عامة": 1
+ },
+ "notes_registered": {
+  "تجديد جميع المستندات": 121,
+  "تجديد جميع المستندات عدا الرخصة": 64,
+  "جميع المستندات": 47,
+  "جميع المستندات عدا الرخصة سارية الصلاحية": 20,
+  "//": 8,
+  "أحضار جميع المستندات": 5,
+  "تجديد جميع المستندات ماعدا الرخصة": 5,
+  "تجديد شهادة السداد الضريبي": 3,
+  "تجديد سداد ضريبي": 3,
+  "تجديد وضع الضريبي": 3,
+  "تجديد مستندات عدا الرخصة": 3,
+  "مستوفية البيانات": 2,
+  "تجديد المستندات عدا الرخصة": 2,
+  "تجديد سداد الضريبي فقط": 2,
+  "مستوفية جميع البيانات": 2,
+  "مستوفية البيانات / سداد ضريبي": 1,
+  "تجديد شهادة سداد الضريبي": 1,
+  "تجديد السداد الضريبي والسجل التجاري": 1,
+  "تجديد السداد الضريبي": 1,
+  "تجديد المستندات ماعدا رخصة / وسجل تجاري": 1,
+  "تجديد المستندات": 1,
+  "تجديد المستندات ماعدا الرخصة": 1,
+  "تجديد الوضع الضريبي": 1,
+  "تجديد رخصة / سجل تجاري": 1,
+  "تجديد سداد الضريبي": 1,
+  "تجديد وضع الضريبي وقيد الغرفة": 1,
+  "القيد بالغرفة / السجل التجاري / تجديد السداد الضريبي": 1,
+  "جميع المستندات سارية الصلاحية": 1,
+  "السداد الضريبي التجديد": 1
+ },
+ "flags_active": {
+  "NAME_UNCLEAR": 78,
+  "PHONE_UNCLEAR": 24,
+  "PHONE_INCOMPLETE": 5,
+  "PHONE_NONE": 45,
+  "INTL_PHONE": 3,
+  "STRUCK": 0,
+  "NOTE_STRUCK": 5,
+  "HEADING_INFERRED": 121,
+  "ITEM_NO_UNCLEAR": 5,
+  "DITTO": 131,
+  "DITTO_NO_ORIGIN": 8,
+  "UNREGISTERED_LIST": 69
+ },
+ "records_with_specific_issue": 193,
+ "duplicate_groups": [
+  {
+   "type": "same_name",
+   "key": "المعراج",
+   "rows": [
+    "INV-038",
+    "INV-050"
+   ]
+  },
+  {
+   "type": "same_name",
+   "key": "الاعتماد القابضه",
+   "rows": [
+    "INV-045",
+    "INV-343"
+   ]
+  },
+  {
+   "type": "same_name",
+   "key": "النهضه الدوليه",
+   "rows": [
+    "INV-058",
+    "INV-219",
+    "INV-325"
+   ]
+  },
+  {
+   "type": "same_name",
+   "key": "دانا",
+   "rows": [
+    "INV-115",
+    "INV-354"
+   ]
+  },
+  {
+   "type": "same_name",
+   "key": "شعار التشييد",
+   "rows": [
+    "INV-134",
+    "INV-332"
+   ]
+  },
+  {
+   "type": "same_name",
+   "key": "دروب ليبيا للاستيراد السيارات",
+   "rows": [
+    "INV-176",
+    "INV-213"
+   ]
+  },
+  {
+   "type": "same_name",
+   "key": "النخبه المتحده",
+   "rows": [
+    "INV-348",
+    "INV-375"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0918350036",
+   "rows": [
+    "INV-021",
+    "INV-173"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0912190492",
+   "rows": [
+    "INV-030",
+    "INV-103"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0917477070",
+   "rows": [
+    "INV-034",
+    "INV-132"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0912128886",
+   "rows": [
+    "INV-038",
+    "INV-050"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0911285457",
+   "rows": [
+    "INV-052",
+    "INV-316"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0912132906",
+   "rows": [
+    "INV-057",
+    "INV-253"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0912143700",
+   "rows": [
+    "INV-071",
+    "INV-115",
+    "INV-354"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0940299299",
+   "rows": [
+    "INV-094",
+    "INV-096"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0912125976",
+   "rows": [
+    "INV-095",
+    "INV-134",
+    "INV-332"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0910501467",
+   "rows": [
+    "INV-110",
+    "INV-157"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0217144040",
+   "rows": [
+    "INV-111",
+    "INV-140"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0912179171",
+   "rows": [
+    "INV-125",
+    "INV-261"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0912159229",
+   "rows": [
+    "INV-180",
+    "INV-197",
+    "INV-201"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0912172250",
+   "rows": [
+    "INV-195",
+    "INV-367"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0217296622",
+   "rows": [
+    "INV-210",
+    "INV-265"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0913180202",
+   "rows": [
+    "INV-212",
+    "INV-217"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0920203232",
+   "rows": [
+    "INV-219",
+    "INV-325"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0916006969",
+   "rows": [
+    "INV-221",
+    "INV-228",
+    "INV-253"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0912505447",
+   "rows": [
+    "INV-227",
+    "INV-337"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0913220219",
+   "rows": [
+    "INV-227",
+    "INV-334"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0923671271",
+   "rows": [
+    "INV-231",
+    "INV-372"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0918420346",
+   "rows": [
+    "INV-233",
+    "INV-364"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0915846860",
+   "rows": [
+    "INV-251",
+    "INV-296",
+    "INV-376"
+   ]
+  },
+  {
+   "type": "same_phone",
+   "key": "0913250606",
+   "rows": [
+    "INV-348",
+    "INV-375"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "صحاري",
+   "rows": [
+    "INV-006",
+    "INV-126"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "عالميه",
+   "rows": [
+    "INV-026",
+    "INV-151"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "نهضه",
+   "rows": [
+    "INV-058",
+    "INV-310"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "دانا",
+   "rows": [
+    "INV-071",
+    "INV-115"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "دانا",
+   "rows": [
+    "INV-071",
+    "INV-354"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "اشاره",
+   "rows": [
+    "INV-083",
+    "INV-324"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "تشييد شعار",
+   "rows": [
+    "INV-095",
+    "INV-134"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "تشييد شعار",
+   "rows": [
+    "INV-095",
+    "INV-332"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "رفاهيه",
+   "rows": [
+    "INV-166",
+    "INV-216"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "سريع مورد",
+   "rows": [
+    "INV-186",
+    "INV-194"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "نهضه",
+   "rows": [
+    "INV-219",
+    "INV-310"
+   ]
+  },
+  {
+   "type": "similar_name",
+   "key": "نهضه",
+   "rows": [
+    "INV-310",
+    "INV-325"
+   ]
+  }
+ ],
+ "html_comparison": {
+  "html_records": 74,
+  "summary": {
+   "مختلف": 48,
+   "مطابق": 25,
+   "لم يُعثر عليه في الأصل": 1
+  },
+  "rows": [
+   {
+    "html_id": 1,
+    "html_name": "الأعمار الجديد",
+    "html_category": "خدمات عامة",
+    "html_phone": "0912401313",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-001",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 2,
+    "html_name": "السراي",
+    "html_category": "خدمات عامة",
+    "html_phone": "0910489400",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-002",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 3,
+    "html_name": "القافلة",
+    "html_category": "خدمات عامة",
+    "html_phone": "0214626930",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-003",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 4,
+    "html_name": "اليسر",
+    "html_category": "خدمات عامة",
+    "html_phone": "0213621307",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-004",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 5,
+    "html_name": "روابط",
+    "html_category": "خدمات عامة",
+    "html_phone": "0912160032",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-005",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 6,
+    "html_name": "الصحاري",
+    "html_category": "خدمات عامة",
+    "html_phone": "0217131115",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-006",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 7,
+    "html_name": "ليبيا للتأمين",
+    "html_category": "تأمين",
+    "html_phone": "0214444176",
+    "html_page": 1,
+    "result": "مطابق",
+    "source_row": "INV-007",
+    "diffs": []
+   },
+   {
+    "html_id": 8,
+    "html_name": "الاتحاد الوطني",
+    "html_category": "تأمين",
+    "html_phone": "0914532222",
+    "html_page": 1,
+    "result": "مطابق",
+    "source_row": "INV-008",
+    "diffs": []
+   },
+   {
+    "html_id": 9,
+    "html_name": "الإسلامية",
+    "html_category": "تأمين",
+    "html_phone": "0912414433",
+    "html_page": 1,
+    "result": "مطابق",
+    "source_row": "INV-009",
+    "diffs": []
+   },
+   {
+    "html_id": 10,
+    "html_name": "الأثير العرب",
+    "html_category": "تأمين",
+    "html_phone": "0914581111",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-010",
+    "diffs": [
+     "الاسم في الأصل: الأثير العربي"
+    ]
+   },
+   {
+    "html_id": 11,
+    "html_name": "الحصين",
+    "html_category": "تأمين",
+    "html_phone": "0912207170",
+    "html_page": 1,
+    "result": "مطابق",
+    "source_row": "INV-011",
+    "diffs": []
+   },
+   {
+    "html_id": 12,
+    "html_name": "الليبية الضمانية",
+    "html_category": "تأمين",
+    "html_phone": "0918822727",
+    "html_page": 1,
+    "result": "مطابق",
+    "source_row": "INV-012",
+    "diffs": []
+   },
+   {
+    "html_id": 13,
+    "html_name": "الاتحادية",
+    "html_category": "تأمين",
+    "html_phone": "0217100022",
+    "html_page": 1,
+    "result": "مطابق",
+    "source_row": "INV-013",
+    "diffs": []
+   },
+   {
+    "html_id": 14,
+    "html_name": "الجمعية الليبية للتأمين",
+    "html_category": "تأمين",
+    "html_phone": "0912202787",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-014",
+    "diffs": [
+     "الاسم في الأصل: ج/الليبية للتأمين"
+    ]
+   },
+   {
+    "html_id": 15,
+    "html_name": "الجمعية المهنية للتأمين",
+    "html_category": "تأمين",
+    "html_phone": "0217172225",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-015",
+    "diffs": [
+     "الاسم في الأصل: ش/المهندس للتأمين"
+    ]
+   },
+   {
+    "html_id": 16,
+    "html_name": "المختار",
+    "html_category": "خدمات عامة",
+    "html_phone": "0213402620",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-016",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 17,
+    "html_name": "أمانة",
+    "html_category": "خدمات عامة",
+    "html_phone": "0911119400",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-017",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 18,
+    "html_name": "السبق",
+    "html_category": "خدمات عامة",
+    "html_phone": "0614820325",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-018",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 19,
+    "html_name": "تبيس",
+    "html_category": "خدمات عامة",
+    "html_phone": "0213346538",
+    "html_page": 1,
+    "result": "مختلف",
+    "source_row": "INV-019",
+    "diffs": [
+     "الاسم في الأصل: تيبستي",
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 20,
+    "html_name": "الوطن",
+    "html_category": "خدمات عامة",
+    "html_phone": "0214449328",
+    "html_page": 2,
+    "result": "مختلف",
+    "source_row": "INV-020",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 21,
+    "html_name": "القمة الدولية الأولى",
+    "html_category": "خدمات عامة",
+    "html_phone": "0918350036",
+    "html_page": 2,
+    "result": "مختلف",
+    "source_row": "INV-021",
+    "diffs": [
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 22,
+    "html_name": "البركة للتأمين",
+    "html_category": "تأمين",
+    "html_phone": "0916282222",
+    "html_page": 2,
+    "result": "مطابق",
+    "source_row": "INV-022",
+    "diffs": []
+   },
+   {
+    "html_id": 23,
+    "html_name": "الخليج للتأمين",
+    "html_category": "تأمين",
+    "html_phone": "0920920033",
+    "html_page": 2,
+    "result": "مطابق",
+    "source_row": "INV-023",
+    "diffs": []
+   },
+   {
+    "html_id": 24,
+    "html_name": "دار الفردوس للأسنان",
+    "html_category": "خدمات عامة",
+    "html_phone": "0944848216",
+    "html_page": 2,
+    "result": "مختلف",
+    "source_row": "INV-024",
+    "diffs": [
+     "الاسم في الأصل: دار الفردوس لطب الأسنان",
+     "عنوان الورقة في الأصل: تأمين"
+    ]
+   },
+   {
+    "html_id": 25,
+    "html_name": "الأولى للتأمين",
+    "html_category": "تأمين",
+    "html_phone": "0916593838",
+    "html_page": 2,
+    "result": "مختلف",
+    "source_row": "INV-025",
+    "diffs": [
+     "الهاتف في الأصل: 091?593838"
+    ]
+   },
+   {
+    "html_id": 26,
+    "html_name": "العالمية للتأمين",
+    "html_category": "تأمين",
+    "html_phone": "0213604529",
+    "html_page": 2,
+    "result": "مطابق",
+    "source_row": "INV-026",
+    "diffs": []
+   },
+   {
+    "html_id": 27,
+    "html_name": "قصر الجمال",
+    "html_category": "خدمات عامة",
+    "html_phone": "0913604972",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-027",
+    "diffs": [
+     "الاسم في الأصل: قصر الجبال",
+     "الهاتف في الأصل: 0913604972، 0913604971",
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 28,
+    "html_name": "قصر السلام",
+    "html_category": "خدمات عامة",
+    "html_phone": "0912112120",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-028",
+    "diffs": [
+     "الاسم في الأصل: بحر السلام",
+     "الهاتف في الأصل: 0912112120، 0911726526",
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 29,
+    "html_name": "الطاح الدولية",
+    "html_category": "خدمات عامة",
+    "html_phone": "091442582",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-029",
+    "diffs": [
+     "الاسم في الأصل: الرماح الدولية",
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 30,
+    "html_name": "المتوسط للأمن",
+    "html_category": "خدمات عامة",
+    "html_phone": "0912190492",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-030",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 31,
+    "html_name": "دار زوارة",
+    "html_category": "خدمات عامة",
+    "html_phone": "0912183366",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-031",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 32,
+    "html_name": "عبر الأمواج",
+    "html_category": "خدمات عامة",
+    "html_phone": "0912132430",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-032",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 33,
+    "html_name": "فينوس",
+    "html_category": "خدمات عامة",
+    "html_phone": "0912613911",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-033",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 34,
+    "html_name": "سيلين",
+    "html_category": "خدمات عامة",
+    "html_phone": "0917477070",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-034",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 35,
+    "html_name": "مارواء البحار",
+    "html_category": "خدمات عامة",
+    "html_phone": "0914511492",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-035",
+    "diffs": [
+     "الاسم في الأصل: ماوراء البحار",
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 36,
+    "html_name": "الصالح المميز",
+    "html_category": "خدمات عامة",
+    "html_phone": "0217129869",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-036",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 37,
+    "html_name": "المنسق",
+    "html_category": "خدمات عامة",
+    "html_phone": "0913154383",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-037",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 38,
+    "html_name": "المعراج",
+    "html_category": "خدمات عامة",
+    "html_phone": "0912128886",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-038",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 39,
+    "html_name": "جندوبة الجديدة",
+    "html_category": "خدمات عامة",
+    "html_phone": "0923121003",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-039",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 40,
+    "html_name": "برومير غور",
+    "html_category": "خدمات عامة",
+    "html_phone": "0213346986",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-040",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 41,
+    "html_name": "مشرق الشمس",
+    "html_category": "خدمات عامة",
+    "html_phone": "0913333176",
+    "html_page": 3,
+    "result": "مختلف",
+    "source_row": "INV-041",
+    "diffs": [
+     "عنوان الورقة في الأصل: خدمات نفطية (1)"
+    ]
+   },
+   {
+    "html_id": 42,
+    "html_name": "المقاولات العامة",
+    "html_category": "مقاولات",
+    "html_phone": "0215136804",
+    "html_page": 11,
+    "result": "مختلف",
+    "source_row": "INV-130",
+    "diffs": [
+     "الهاتف في الأصل: غير مدون"
+    ]
+   },
+   {
+    "html_id": 43,
+    "html_name": "التجلي",
+    "html_category": "مقاولات",
+    "html_phone": "0917477070",
+    "html_page": 11,
+    "result": "مختلف",
+    "source_row": "INV-132",
+    "diffs": [
+     "الاسم في الأصل: ساحل سيلين"
+    ]
+   },
+   {
+    "html_id": 44,
+    "html_name": "ساحل سيلين",
+    "html_category": "مقاولات",
+    "html_phone": "0917477070",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-132",
+    "diffs": []
+   },
+   {
+    "html_id": 45,
+    "html_name": "بوادر العمارة",
+    "html_category": "مقاولات",
+    "html_phone": "0712632181",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-133",
+    "diffs": []
+   },
+   {
+    "html_id": 46,
+    "html_name": "شعار التشييد",
+    "html_category": "مقاولات",
+    "html_phone": "0912125976",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-134",
+    "diffs": []
+   },
+   {
+    "html_id": 47,
+    "html_name": "العماد الأصيل",
+    "html_category": "مقاولات",
+    "html_phone": "0917908458",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-135",
+    "diffs": []
+   },
+   {
+    "html_id": 48,
+    "html_name": "وادي سبيان",
+    "html_category": "مقاولات",
+    "html_phone": "0911863000",
+    "html_page": 11,
+    "result": "مختلف",
+    "source_row": "INV-136",
+    "diffs": [
+     "الاسم في الأصل: وادي سبريان"
+    ]
+   },
+   {
+    "html_id": 49,
+    "html_name": "الأندلس الكبرى",
+    "html_category": "مقاولات",
+    "html_phone": "0913090958",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-137",
+    "diffs": []
+   },
+   {
+    "html_id": 50,
+    "html_name": "المستشرق",
+    "html_category": "مقاولات",
+    "html_phone": "غير مدون",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-138",
+    "diffs": []
+   },
+   {
+    "html_id": 51,
+    "html_name": "صدى الأعمار",
+    "html_category": "مقاولات",
+    "html_phone": "غير مدون",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-139",
+    "diffs": []
+   },
+   {
+    "html_id": 52,
+    "html_name": "جوبا",
+    "html_category": "مقاولات",
+    "html_phone": "0217144040",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-140",
+    "diffs": []
+   },
+   {
+    "html_id": 53,
+    "html_name": "الواحة",
+    "html_category": "مقاولات",
+    "html_phone": "0912105338",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-141",
+    "diffs": []
+   },
+   {
+    "html_id": 54,
+    "html_name": "قرطاجنة",
+    "html_category": "مقاولات",
+    "html_phone": "0912140775",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-142",
+    "diffs": []
+   },
+   {
+    "html_id": 55,
+    "html_name": "إعمار حصران",
+    "html_category": "مقاولات",
+    "html_phone": "0911553017",
+    "html_page": 11,
+    "result": "مختلف",
+    "source_row": "INV-143",
+    "diffs": [
+     "الاسم في الأصل: إعمار صرمان"
+    ]
+   },
+   {
+    "html_id": 56,
+    "html_name": "سماؤة",
+    "html_category": "مقاولات",
+    "html_phone": "0913239488",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-144",
+    "diffs": []
+   },
+   {
+    "html_id": 57,
+    "html_name": "دار السرايا",
+    "html_category": "مقاولات",
+    "html_phone": "0913282827",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-145",
+    "diffs": []
+   },
+   {
+    "html_id": 58,
+    "html_name": "مقاولون فزان",
+    "html_category": "مقاولات",
+    "html_phone": "0941000717",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-146",
+    "diffs": []
+   },
+   {
+    "html_id": 59,
+    "html_name": "تعمير ليبيا",
+    "html_category": "مقاولات",
+    "html_phone": "0916574679",
+    "html_page": 11,
+    "result": "مختلف",
+    "source_row": "INV-147",
+    "diffs": [
+     "الهاتف في الأصل: 0916574079"
+    ]
+   },
+   {
+    "html_id": 60,
+    "html_name": "العقار المتميز",
+    "html_category": "مقاولات",
+    "html_phone": "0913501675",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-148",
+    "diffs": []
+   },
+   {
+    "html_id": 61,
+    "html_name": "مسافات",
+    "html_category": "مقاولات",
+    "html_phone": "0913716878",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-150",
+    "diffs": []
+   },
+   {
+    "html_id": 62,
+    "html_name": "العالمية",
+    "html_category": "مقاولات",
+    "html_phone": "0914060898",
+    "html_page": 11,
+    "result": "مطابق",
+    "source_row": "INV-151",
+    "diffs": []
+   },
+   {
+    "html_id": 63,
+    "html_name": "الكنوز للخدمات التجارية",
+    "html_category": "استيراد",
+    "html_phone": "0924448001",
+    "html_page": 16,
+    "result": "مختلف",
+    "source_row": "INV-174",
+    "diffs": [
+     "الاسم في الأصل: الفيحاء لخدمات الشركات",
+     "صفحة PDF: 15"
+    ]
+   },
+   {
+    "html_id": 64,
+    "html_name": "رواد المتوسط للاستيراد",
+    "html_category": "استيراد",
+    "html_phone": "0912123331",
+    "html_page": 16,
+    "result": "مختلف",
+    "source_row": "INV-175",
+    "diffs": [
+     "صفحة PDF: 15"
+    ]
+   },
+   {
+    "html_id": 65,
+    "html_name": "دروب ليبيا للاستيراد",
+    "html_category": "استيراد",
+    "html_phone": "0912194555",
+    "html_page": 16,
+    "result": "مختلف",
+    "source_row": "INV-176",
+    "diffs": [
+     "الاسم في الأصل: دروب ليبيا للاستيراد السيارات",
+     "صفحة PDF: 15"
+    ]
+   },
+   {
+    "html_id": 66,
+    "html_name": "المؤسسة الليبية للخدمات الكهربائية والميكانيكية",
+    "html_category": "خدمات عامة",
+    "html_phone": "0916008961 / 0912132906",
+    "html_page": 23,
+    "result": "مختلف",
+    "source_row": "INV-253",
+    "diffs": [
+     "الاسم في الأصل: الفارس الليبي للخدمات والأعمال الكهربائية والميكانيكية",
+     "الهاتف في الأصل: 0916006969، 0912132906",
+     "صفحة PDF: 22"
+    ]
+   },
+   {
+    "html_id": 67,
+    "html_name": "الدليل للخدمات الفنية والصناعية",
+    "html_category": "خدمات عامة",
+    "html_phone": "0214775766 / 0927347652 / 0919812003",
+    "html_page": 23,
+    "result": "مختلف",
+    "source_row": "INV-254",
+    "diffs": [
+     "الاسم في الأصل: الدليل للتقنية والخدمات الصناعية",
+     "صفحة PDF: 22"
+    ]
+   },
+   {
+    "html_id": 68,
+    "html_name": "البنيان لتقنية المعلومات",
+    "html_category": "تقنية معلومات",
+    "html_phone": "0928450555",
+    "html_page": 25,
+    "result": "مختلف",
+    "source_row": "INV-264",
+    "diffs": [
+     "الاسم في الأصل: البنيان التقني لتقنية المعلومات",
+     "صفحة PDF: 24"
+    ]
+   },
+   {
+    "html_id": 69,
+    "html_name": "المسار للتحكم الإلكتروني",
+    "html_category": "تقنية معلومات",
+    "html_phone": "0217296622",
+    "html_page": 25,
+    "result": "مختلف",
+    "source_row": "INV-265",
+    "diffs": [
+     "الاسم في الأصل: الهرامة للتكنولوجيا",
+     "صفحة PDF: 24"
+    ]
+   },
+   {
+    "html_id": 70,
+    "html_name": "التقنية للاتصالات",
+    "html_category": "تقنية معلومات",
+    "html_phone": "0213621491",
+    "html_page": 25,
+    "result": "لم يُعثر عليه في الأصل"
+   },
+   {
+    "html_id": 71,
+    "html_name": "الدليل الرقمي",
+    "html_category": "تقنية معلومات",
+    "html_phone": "0214774882",
+    "html_page": 25,
+    "result": "مختلف",
+    "source_row": "INV-267",
+    "diffs": [
+     "الهاتف في الأصل: 021477?4882",
+     "صفحة PDF: 24"
+    ]
+   },
+   {
+    "html_id": 72,
+    "html_name": "آفاق التقنية",
+    "html_category": "تقنية معلومات",
+    "html_phone": "0918770949",
+    "html_page": 25,
+    "result": "مختلف",
+    "source_row": "INV-268",
+    "diffs": [
+     "الهاتف في الأصل: 0913770999",
+     "صفحة PDF: 24"
+    ]
+   },
+   {
+    "html_id": 73,
+    "html_name": "فاس الشبكات",
+    "html_category": "تقنية معلومات",
+    "html_phone": "0917334336",
+    "html_page": 25,
+    "result": "مختلف",
+    "source_row": "INV-269",
+    "diffs": [
+     "الاسم في الأصل: فارس الشبكات",
+     "صفحة PDF: 24"
+    ]
+   },
+   {
+    "html_id": 74,
+    "html_name": "المكتب الرقمي",
+    "html_category": "تقنية معلومات",
+    "html_phone": "0916440444",
+    "html_page": 25,
+    "result": "مختلف",
+    "source_row": "INV-270",
+    "diffs": [
+     "صفحة PDF: 24"
+    ]
+   }
+  ]
+ }
+}

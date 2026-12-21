@@ -1,0 +1,62 @@
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.api.deps import current_user, request_ctx
+from app.api.schemas import SettingIn, SettingOut
+from app.db.session import get_db
+from app.models import SystemSetting, User
+from app.services import audit
+
+router = APIRouter(prefix="/settings", tags=["الإعدادات"])
+
+
+def _validate(key: str, value):
+    """يعيد القيمة بعد التحقق أو يرفع ValueError برسالة عربية."""
+    if key == "certificate.validity_months":
+        if value is not None and (not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= 120):
+            raise ValueError("مدة الصلاحية عدد صحيح من 1 إلى 120 شهراً، أو فارغة")
+    elif key == "certificate.serial_format":
+        if value is not None and (not isinstance(value, str) or "{seq" not in value or len(value) > 64):
+            raise ValueError("الصيغة نص لا يتجاوز 64 حرفاً ويحتوي {seq}، أو فارغة")
+    elif key == "alerts.thresholds_days":
+        if (not isinstance(value, list) or not value or len(value) > 10
+                or any(not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= 365 for v in value)
+                or len(set(value)) != len(value)):
+            raise ValueError("قائمة أيام فريدة بين 1 و365")
+        value = sorted(value, reverse=True)
+    elif key == "uploads.max_size_mb":
+        if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= 100:
+            raise ValueError("الحجم عدد صحيح من 1 إلى 100")
+    else:
+        raise ValueError("إعداد غير معروف")
+    return value
+
+
+@router.get("", response_model=list[SettingOut])
+def list_settings(db: Session = Depends(get_db), _: User = Depends(current_user)):
+    return list(db.scalars(select(SystemSetting).order_by(SystemSetting.key)))
+
+
+@router.put("/{key}", response_model=SettingOut)
+def update_setting(key: str, body: SettingIn, request: Request, db: Session = Depends(get_db),
+                   user: User = Depends(current_user)):
+    setting = db.get(SystemSetting, key)
+    if setting is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "الإعداد غير موجود")
+    if f"settings.{setting.scope}" not in user.permission_codes:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "لا تملك صلاحية تنفيذ هذا الإجراء")
+    try:
+        value = _validate(key, body.value)
+    except ValueError as e:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(e)) from None
+    before = setting.value
+    setting.value = value
+    setting.updated_by = user.id
+    audit.record(db, "setting.update", actor=user, entity_type="system_setting", entity_id=key,
+                 details={"before": before, "after": value}, ctx=request_ctx(request))
+    db.commit()
+    db.refresh(setting)
+    return setting

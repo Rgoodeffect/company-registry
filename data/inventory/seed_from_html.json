@@ -1,0 +1,668 @@
+[
+ {
+  "id": 1,
+  "name": "الأعمار الجديد",
+  "category": "خدمات عامة",
+  "phone": "0912401313",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 2,
+  "name": "السراي",
+  "category": "خدمات عامة",
+  "phone": "0910489400",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 3,
+  "name": "القافلة",
+  "category": "خدمات عامة",
+  "phone": "0214626930",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 4,
+  "name": "اليسر",
+  "category": "خدمات عامة",
+  "phone": "0213621307",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 5,
+  "name": "روابط",
+  "category": "خدمات عامة",
+  "phone": "0912160032",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 6,
+  "name": "الصحاري",
+  "category": "خدمات عامة",
+  "phone": "0217131115",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 7,
+  "name": "ليبيا للتأمين",
+  "category": "تأمين",
+  "phone": "0214444176",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 8,
+  "name": "الاتحاد الوطني",
+  "category": "تأمين",
+  "phone": "0914532222",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 9,
+  "name": "الإسلامية",
+  "category": "تأمين",
+  "phone": "0912414433",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 10,
+  "name": "الأثير العرب",
+  "category": "تأمين",
+  "phone": "0914581111",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 11,
+  "name": "الحصين",
+  "category": "تأمين",
+  "phone": "0912207170",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 12,
+  "name": "الليبية الضمانية",
+  "category": "تأمين",
+  "phone": "0918822727",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 13,
+  "name": "الاتحادية",
+  "category": "تأمين",
+  "phone": "0217100022",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 14,
+  "name": "الجمعية الليبية للتأمين",
+  "category": "تأمين",
+  "phone": "0912202787",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 15,
+  "name": "الجمعية المهنية للتأمين",
+  "category": "تأمين",
+  "phone": "0217172225",
+  "legacy_note": "مستوفية البيانات",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 16,
+  "name": "المختار",
+  "category": "خدمات عامة",
+  "phone": "0213402620",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 17,
+  "name": "أمانة",
+  "category": "خدمات عامة",
+  "phone": "0911119400",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 18,
+  "name": "السبق",
+  "category": "خدمات عامة",
+  "phone": "0614820325",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 19,
+  "name": "تبيس",
+  "category": "خدمات عامة",
+  "phone": "0213346538",
+  "legacy_note": "أحضر جميع المستندات",
+  "source_page": 1,
+  "review_required": true
+ },
+ {
+  "id": 20,
+  "name": "الوطن",
+  "category": "خدمات عامة",
+  "phone": "0214449328",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 2,
+  "review_required": true
+ },
+ {
+  "id": 21,
+  "name": "القمة الدولية الأولى",
+  "category": "خدمات عامة",
+  "phone": "0918350036",
+  "legacy_note": "أحضر جميع المستندات",
+  "source_page": 2,
+  "review_required": true
+ },
+ {
+  "id": 22,
+  "name": "البركة للتأمين",
+  "category": "تأمين",
+  "phone": "0916282222",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 2,
+  "review_required": true
+ },
+ {
+  "id": 23,
+  "name": "الخليج للتأمين",
+  "category": "تأمين",
+  "phone": "0920920033",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 2,
+  "review_required": true
+ },
+ {
+  "id": 24,
+  "name": "دار الفردوس للأسنان",
+  "category": "خدمات عامة",
+  "phone": "0944848216",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 2,
+  "review_required": true
+ },
+ {
+  "id": 25,
+  "name": "الأولى للتأمين",
+  "category": "تأمين",
+  "phone": "0916593838",
+  "legacy_note": "تجديد جميع المستندات عدا الرخصة",
+  "source_page": 2,
+  "review_required": true
+ },
+ {
+  "id": 26,
+  "name": "العالمية للتأمين",
+  "category": "تأمين",
+  "phone": "0213604529",
+  "legacy_note": "مستوفية البيانات / أحضر الضريبي",
+  "source_page": 2,
+  "review_required": true
+ },
+ {
+  "id": 27,
+  "name": "قصر الجمال",
+  "category": "خدمات عامة",
+  "phone": "0913604972",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 28,
+  "name": "قصر السلام",
+  "category": "خدمات عامة",
+  "phone": "0912112120",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 29,
+  "name": "الطاح الدولية",
+  "category": "خدمات عامة",
+  "phone": "091442582",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 30,
+  "name": "المتوسط للأمن",
+  "category": "خدمات عامة",
+  "phone": "0912190492",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 31,
+  "name": "دار زوارة",
+  "category": "خدمات عامة",
+  "phone": "0912183366",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 32,
+  "name": "عبر الأمواج",
+  "category": "خدمات عامة",
+  "phone": "0912132430",
+  "legacy_note": "تجديد شهادة سداد الضريبة",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 33,
+  "name": "فينوس",
+  "category": "خدمات عامة",
+  "phone": "0912613911",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 34,
+  "name": "سيلين",
+  "category": "خدمات عامة",
+  "phone": "0917477070",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 35,
+  "name": "مارواء البحار",
+  "category": "خدمات عامة",
+  "phone": "0914511492",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 36,
+  "name": "الصالح المميز",
+  "category": "خدمات عامة",
+  "phone": "0217129869",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 37,
+  "name": "المنسق",
+  "category": "خدمات عامة",
+  "phone": "0913154383",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 38,
+  "name": "المعراج",
+  "category": "خدمات عامة",
+  "phone": "0912128886",
+  "legacy_note": "أحضر جميع المستندات",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 39,
+  "name": "جندوبة الجديدة",
+  "category": "خدمات عامة",
+  "phone": "0923121003",
+  "legacy_note": "تجديد سداد الضريبي فقط",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 40,
+  "name": "برومير غور",
+  "category": "خدمات عامة",
+  "phone": "0213346986",
+  "legacy_note": "تجديد سداد الضريبي فقط",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 41,
+  "name": "مشرق الشمس",
+  "category": "خدمات عامة",
+  "phone": "0913333176",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 3,
+  "review_required": true
+ },
+ {
+  "id": 42,
+  "name": "المقاولات العامة",
+  "category": "مقاولات",
+  "phone": "0215136804",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 43,
+  "name": "التجلي",
+  "category": "مقاولات",
+  "phone": "0917477070",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 44,
+  "name": "ساحل سيلين",
+  "category": "مقاولات",
+  "phone": "0917477070",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 45,
+  "name": "بوادر العمارة",
+  "category": "مقاولات",
+  "phone": "0712632181",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 46,
+  "name": "شعار التشييد",
+  "category": "مقاولات",
+  "phone": "0912125976",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 47,
+  "name": "العماد الأصيل",
+  "category": "مقاولات",
+  "phone": "0917908458",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 48,
+  "name": "وادي سبيان",
+  "category": "مقاولات",
+  "phone": "0911863000",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 49,
+  "name": "الأندلس الكبرى",
+  "category": "مقاولات",
+  "phone": "0913090958",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 50,
+  "name": "المستشرق",
+  "category": "مقاولات",
+  "phone": "غير مدون",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 51,
+  "name": "صدى الأعمار",
+  "category": "مقاولات",
+  "phone": "غير مدون",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 52,
+  "name": "جوبا",
+  "category": "مقاولات",
+  "phone": "0217144040",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 53,
+  "name": "الواحة",
+  "category": "مقاولات",
+  "phone": "0912105338",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 54,
+  "name": "قرطاجنة",
+  "category": "مقاولات",
+  "phone": "0912140775",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 55,
+  "name": "إعمار حصران",
+  "category": "مقاولات",
+  "phone": "0911553017",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 56,
+  "name": "سماؤة",
+  "category": "مقاولات",
+  "phone": "0913239488",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 57,
+  "name": "دار السرايا",
+  "category": "مقاولات",
+  "phone": "0913282827",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 58,
+  "name": "مقاولون فزان",
+  "category": "مقاولات",
+  "phone": "0941000717",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 59,
+  "name": "تعمير ليبيا",
+  "category": "مقاولات",
+  "phone": "0916574679",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 60,
+  "name": "العقار المتميز",
+  "category": "مقاولات",
+  "phone": "0913501675",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 61,
+  "name": "مسافات",
+  "category": "مقاولات",
+  "phone": "0913716878",
+  "legacy_note": "تجديد المستندات عدا الرخصة",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 62,
+  "name": "العالمية",
+  "category": "مقاولات",
+  "phone": "0914060898",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 11,
+  "review_required": true
+ },
+ {
+  "id": 63,
+  "name": "الكنوز للخدمات التجارية",
+  "category": "استيراد",
+  "phone": "0924448001",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 16,
+  "review_required": true
+ },
+ {
+  "id": 64,
+  "name": "رواد المتوسط للاستيراد",
+  "category": "استيراد",
+  "phone": "0912123331",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 16,
+  "review_required": true
+ },
+ {
+  "id": 65,
+  "name": "دروب ليبيا للاستيراد",
+  "category": "استيراد",
+  "phone": "0912194555",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 16,
+  "review_required": true
+ },
+ {
+  "id": 66,
+  "name": "المؤسسة الليبية للخدمات الكهربائية والميكانيكية",
+  "category": "خدمات عامة",
+  "phone": "0916008961 / 0912132906",
+  "legacy_note": "جميع المستندات",
+  "source_page": 23,
+  "review_required": true
+ },
+ {
+  "id": 67,
+  "name": "الدليل للخدمات الفنية والصناعية",
+  "category": "خدمات عامة",
+  "phone": "0214775766 / 0927347652 / 0919812003",
+  "legacy_note": "جميع المستندات",
+  "source_page": 23,
+  "review_required": true
+ },
+ {
+  "id": 68,
+  "name": "البنيان لتقنية المعلومات",
+  "category": "تقنية معلومات",
+  "phone": "0928450555",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 25,
+  "review_required": true
+ },
+ {
+  "id": 69,
+  "name": "المسار للتحكم الإلكتروني",
+  "category": "تقنية معلومات",
+  "phone": "0217296622",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 25,
+  "review_required": true
+ },
+ {
+  "id": 70,
+  "name": "التقنية للاتصالات",
+  "category": "تقنية معلومات",
+  "phone": "0213621491",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 25,
+  "review_required": true
+ },
+ {
+  "id": 71,
+  "name": "الدليل الرقمي",
+  "category": "تقنية معلومات",
+  "phone": "0214774882",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 25,
+  "review_required": true
+ },
+ {
+  "id": 72,
+  "name": "آفاق التقنية",
+  "category": "تقنية معلومات",
+  "phone": "0918770949",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 25,
+  "review_required": true
+ },
+ {
+  "id": 73,
+  "name": "فاس الشبكات",
+  "category": "تقنية معلومات",
+  "phone": "0917334336",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 25,
+  "review_required": true
+ },
+ {
+  "id": 74,
+  "name": "المكتب الرقمي",
+  "category": "تقنية معلومات",
+  "phone": "0916440444",
+  "legacy_note": "تجديد جميع المستندات",
+  "source_page": 25,
+  "review_required": true
+ }
+]

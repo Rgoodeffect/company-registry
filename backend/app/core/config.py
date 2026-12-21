@@ -1,0 +1,46 @@
+"""إعدادات التطبيق من متغيرات البيئة (.env)."""
+from __future__ import annotations
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import Field, SecretStr, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_DEV_SECRET = "dev-only-insecure-secret-change-me-0000000000"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    app_env: Literal["development", "test", "production"] = "development"
+    app_name: str = "منظومة تسجيل الشركات"
+    database_url: str = "sqlite:///./dev.db"
+    secret_key: SecretStr = SecretStr(_DEV_SECRET)
+
+    access_token_minutes: int = Field(30, ge=5, le=24 * 60)
+    cookie_secure: bool = True
+    cookie_domain: str | None = None
+
+    login_max_attempts: int = Field(5, ge=3, le=20)
+    lockout_minutes: int = Field(15, ge=1)
+    password_min_length: int = Field(12, ge=10)
+
+    timezone: str = "Africa/Tripoli"
+    cors_origins: list[str] = []
+
+    @model_validator(mode="after")
+    def _production_guards(self) -> "Settings":
+        if self.app_env == "production":
+            if self.secret_key.get_secret_value() == _DEV_SECRET or len(self.secret_key.get_secret_value()) < 32:
+                raise ValueError("SECRET_KEY must be set to a random value of at least 32 characters in production")
+            if not self.cookie_secure:
+                raise ValueError("COOKIE_SECURE must be true in production")
+            if self.database_url.startswith("sqlite"):
+                raise ValueError("SQLite is not allowed in production; use PostgreSQL")
+        return self
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

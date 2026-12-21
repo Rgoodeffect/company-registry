@@ -1,0 +1,113 @@
+"""مصفوفة الأدوار والصلاحيات — المصدر الوحيد للحقيقة.
+
+مبدأ فصل المهام: الإدخال (موظف التسجيل) ≠ المراجعة (مراجع المستندات) ≠ الاعتماد (المعتمد) ≠ الإصدار (مصدر الشهادات).
+مدير النظام يدير المستخدمين والإعدادات التقنية ولا يملك أي صلاحية عمل (لا اعتماد ولا إصدار).
+فصل المهام على مستوى الطلب الواحد (من أدخل لا يراجع…) يُفرض في مرحلة سير العمل.
+"""
+from __future__ import annotations
+
+PERMISSIONS: dict[str, str] = {
+    # إدارة النظام
+    "users.view": "عرض المستخدمين",
+    "users.manage": "إدارة المستخدمين والأدوار",
+    "settings.system": "إدارة الإعدادات التقنية",
+    "settings.business": "إدارة إعدادات العمل (مدة الصلاحية، عتبات التنبيه)",
+    "audit.view": "عرض سجل التدقيق",
+    # القواميس
+    "categories.manage": "إدارة التصنيفات",
+    "document_types.manage": "إدارة أنواع المستندات ومتطلباتها",
+    # الشركات
+    "companies.view": "عرض الشركات",
+    "companies.create": "إضافة شركة",
+    "companies.update": "تعديل بيانات شركة",
+    "companies.delete": "حذف شركة (حذف منطقي)",
+    # المستندات
+    "documents.view": "عرض المستندات وتنزيلها",
+    "documents.upload": "رفع مستند أو إصدار جديد منه",
+    "documents.verify": "التحقق من مستند أو رفضه",
+    # الطلبات
+    "requests.view": "عرض طلبات التسجيل",
+    "requests.create": "إنشاء طلب تسجيل وتعديله",
+    "requests.review": "مراجعة الطلب (نواقص/مستوفٍ)",
+    "requests.approve": "اعتماد الطلب أو رفضه",
+    "requests.assign": "توزيع المهام",
+    "requests.suspend": "إيقاف طلب أو إعادته",
+    # الشهادات
+    "certificates.view": "عرض الشهادات",
+    "certificates.issue": "إصدار شهادة",
+    "certificates.revoke": "إلغاء شهادة أو استبدالها",
+    "certificates.download": "تنزيل ملف الشهادة",
+    # التقارير والاستيراد
+    "reports.view": "عرض لوحة التحكم والتقارير",
+    "reports.export": "تصدير التقارير",
+    "imports.run": "تشغيل الاستيراد من الجرد",
+    "imports.review": "مراجعة سجلات الاستيراد واعتمادها",
+}
+
+_VIEW_ALL = ["companies.view", "documents.view", "requests.view", "certificates.view", "reports.view"]
+
+ROLES: dict[str, dict] = {
+    "system_admin": {
+        "name_ar": "مدير النظام",
+        "permissions": ["users.view", "users.manage", "settings.system", "audit.view",
+                        "categories.manage", "document_types.manage"],
+    },
+    "department_manager": {
+        "name_ar": "مدير الإدارة",
+        "permissions": _VIEW_ALL + ["users.view", "settings.business", "requests.assign", "requests.suspend",
+                                    "reports.export", "audit.view", "categories.manage",
+                                    "document_types.manage", "certificates.download"],
+    },
+    "registration_clerk": {
+        "name_ar": "موظف تسجيل",
+        "permissions": ["companies.view", "companies.create", "companies.update", "documents.view",
+                        "documents.upload", "requests.view", "requests.create", "imports.run"],
+    },
+    "document_reviewer": {
+        "name_ar": "مراجع مستندات",
+        "permissions": ["companies.view", "documents.view", "documents.verify", "requests.view",
+                        "requests.review", "imports.review"],
+    },
+    "approver": {
+        "name_ar": "معتمد",
+        "permissions": ["companies.view", "documents.view", "requests.view", "requests.approve",
+                        "certificates.view"],
+    },
+    "certificate_issuer": {
+        "name_ar": "مصدر شهادات",
+        "permissions": ["companies.view", "requests.view", "certificates.view", "certificates.issue",
+                        "certificates.revoke", "certificates.download"],
+    },
+    "auditor": {
+        "name_ar": "قارئ/مدقق",
+        "permissions": _VIEW_ALL + ["users.view", "audit.view"],
+    },
+}
+
+# أزواج صلاحيات لا تُجمع في دور واحد (يُختبر في الاختبارات)
+INCOMPATIBLE = [
+    ("requests.create", "requests.review"),
+    ("requests.review", "requests.approve"),
+    ("requests.approve", "certificates.issue"),
+    ("requests.create", "requests.approve"),
+    ("users.manage", "requests.approve"),
+    ("users.manage", "certificates.issue"),
+]
+
+DEFAULT_SETTINGS: dict[str, dict] = {
+    "certificate.validity_months": {
+        "value": None, "scope": "business",
+        "description_ar": "مدة صلاحية الشهادة بالأشهر. فارغة حتى تُعتمد رسمياً؛ الإصدار ممنوع قبل ضبطها.",
+    },
+    "certificate.serial_format": {
+        "value": None, "scope": "business",
+        "description_ar": "صيغة الرقم المتسلسل للشهادة. فارغة حتى تُعتمد.",
+    },
+    "alerts.thresholds_days": {
+        "value": [90, 60, 30, 15, 7], "scope": "business",
+        "description_ar": "عتبات التنبيه قبل انتهاء المستندات والشهادات (بالأيام).",
+    },
+    "uploads.max_size_mb": {
+        "value": 15, "scope": "system", "description_ar": "الحد الأقصى لحجم الملف المرفوع (ميغابايت).",
+    },
+}
