@@ -112,6 +112,11 @@ DEFAULT_SETTINGS: dict[str, dict] = {
         "value": [90, 60, 30, 15, 7], "scope": "business",
         "description_ar": "عتبات التنبيه قبل انتهاء المستندات والشهادات (بالأيام).",
     },
+    "workflow.enforce_separation_of_duties": {
+        "value": True, "scope": "business",
+        "description_ar": "فصل المهام على مستوى الطلب: من أدخل لا يراجع، ومن راجع لا يعتمد، ومن اعتمد لا يصدر. "
+                          "تعطيله يتطلب سبباً موثقاً ويُسجَّل في التدقيق.",
+    },
     "uploads.max_size_mb": {
         "value": 15, "scope": "system", "description_ar": "الحد الأقصى لحجم الملف المرفوع (ميغابايت).",
     },

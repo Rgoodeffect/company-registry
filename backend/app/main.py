@@ -6,9 +6,11 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm.exc import StaleDataError
 
 from app.api.routes import (audit, auth, categories, companies, document_types, documents, duplicates, health,
-                            settings, users)
+                            requests, settings, users)
 from app.core.config import get_settings
 
 log = logging.getLogger("app")
@@ -47,6 +49,20 @@ def create_app() -> FastAPI:
             response.headers.setdefault("Cache-Control", "no-store")
         return response
 
+    @app.exception_handler(StaleDataError)
+    async def stale(request: Request, exc: StaleDataError):
+        # تعديل متزامن اكتُشف أثناء الكتابة (القفل التفاؤلي): لا يُحفظ شيء، والجلسة تُلغى عند إغلاقها
+        return JSONResponse({"detail": "عدّل مستخدم آخر هذا السجل في اللحظة نفسها؛ أعد تحميله ثم أعد المحاولة"},
+                            status_code=409)
+
+    @app.exception_handler(IntegrityError)
+    async def integrity(request: Request, exc: IntegrityError):
+        # قيد فريد خرقه طلب متزامن (مثل طلبين نشطين للشركة نفسها في اللحظة نفسها)
+        log.warning("integrity conflict request_id=%s: %s", getattr(request.state, "request_id", None),
+                    str(exc.orig)[:200])
+        return JSONResponse({"detail": "تعارض مع سجل آخر محفوظ؛ أعد تحميل البيانات ثم أعد المحاولة"},
+                            status_code=409)
+
     @app.exception_handler(Exception)
     async def unhandled(request: Request, exc: Exception):
         rid = getattr(request.state, "request_id", None)
@@ -54,7 +70,8 @@ def create_app() -> FastAPI:
         return JSONResponse({"detail": "حدث خطأ داخلي", "request_id": rid}, status_code=500)
 
     for r in (health.router, auth.router, users.router, audit.router, settings.router, categories.router,
-              companies.router, duplicates.router, document_types.router, documents.router):
+              companies.router, duplicates.router, document_types.router, documents.router,
+              requests.router):
         app.include_router(r, prefix="/api")
     return app
 

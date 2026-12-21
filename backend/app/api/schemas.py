@@ -104,3 +104,4 @@ class SettingOut(BaseModel):
 
 class SettingIn(BaseModel):
     value: object | None
+    reason: str | None = Field(None, max_length=1000)
