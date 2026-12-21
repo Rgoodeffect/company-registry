@@ -49,3 +49,11 @@ class Timestamps:
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime, server_default=func.now(), onupdate=func.now(),
                                                  nullable=False)
+
+
+DB_ONLY_INDEX_PREFIX = "pgx_"
+
+
+def include_object(obj, name, type_, reflected, compare_to) -> bool:
+    """فهارس خاصة بـ PostgreSQL (trigram مثلاً) تُدار يدوياً في الترحيلات ولا تظهر في النماذج."""
+    return not (type_ == "index" and name and name.startswith(DB_ONLY_INDEX_PREFIX))

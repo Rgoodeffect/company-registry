@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.routes import audit, auth, health, settings, users
+from app.api.routes import audit, auth, categories, companies, duplicates, health, settings, users
 from app.core.config import get_settings
 
 log = logging.getLogger("app")
@@ -52,7 +52,8 @@ def create_app() -> FastAPI:
         log.exception("unhandled error request_id=%s", rid)
         return JSONResponse({"detail": "حدث خطأ داخلي", "request_id": rid}, status_code=500)
 
-    for r in (health.router, auth.router, users.router, audit.router, settings.router):
+    for r in (health.router, auth.router, users.router, audit.router, settings.router, categories.router,
+              companies.router, duplicates.router):
         app.include_router(r, prefix="/api")
     return app
 

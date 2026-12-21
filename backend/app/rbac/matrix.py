@@ -20,7 +20,8 @@ PERMISSIONS: dict[str, str] = {
     "companies.view": "عرض الشركات",
     "companies.create": "إضافة شركة",
     "companies.update": "تعديل بيانات شركة",
-    "companies.delete": "حذف شركة (حذف منطقي)",
+    "companies.delete": "حذف شركة (حذف منطقي) واستعادتها",
+    "companies.verify": "مراجعة بيانات شركة واعتمادها، والبت في اشتباهات التكرار",
     # المستندات
     "documents.view": "عرض المستندات وتنزيلها",
     "documents.upload": "رفع مستند أو إصدار جديد منه",
@@ -55,6 +56,7 @@ ROLES: dict[str, dict] = {
     "department_manager": {
         "name_ar": "مدير الإدارة",
         "permissions": _VIEW_ALL + ["users.view", "settings.business", "requests.assign", "requests.suspend",
+                                    "companies.delete",
                                     "reports.export", "audit.view", "categories.manage",
                                     "document_types.manage", "certificates.download"],
     },
@@ -65,8 +67,8 @@ ROLES: dict[str, dict] = {
     },
     "document_reviewer": {
         "name_ar": "مراجع مستندات",
-        "permissions": ["companies.view", "documents.view", "documents.verify", "requests.view",
-                        "requests.review", "imports.review"],
+        "permissions": ["companies.view", "companies.verify", "documents.view", "documents.verify",
+                        "requests.view", "requests.review", "imports.review"],
     },
     "approver": {
         "name_ar": "معتمد",
@@ -86,6 +88,7 @@ ROLES: dict[str, dict] = {
 
 # أزواج صلاحيات لا تُجمع في دور واحد (يُختبر في الاختبارات)
 INCOMPATIBLE = [
+    ("companies.create", "companies.verify"),
     ("requests.create", "requests.review"),
     ("requests.review", "requests.approve"),
     ("requests.approve", "certificates.issue"),
@@ -111,3 +114,19 @@ DEFAULT_SETTINGS: dict[str, dict] = {
         "value": 15, "scope": "system", "description_ar": "الحد الأقصى لحجم الملف المرفوع (ميغابايت).",
     },
 }
+
+# التصنيفات الأولية: كما وردت في عناوين أوراق الجرد، ثم ما ذكرته المتطلبات ولم يرد في الجرد.
+# تُضاف مرة واحدة ولا تُستبدل تعديلات الإدارة عليها؛ اعتمادها النهائي قرار إداري (تقرير الجرد §8).
+INITIAL_CATEGORIES: list[dict] = [
+    {"code": "general_services", "name_ar": "خدمات عامة", "origin": "inventory"},
+    {"code": "oil_services", "name_ar": "خدمات نفطية", "origin": "inventory"},
+    {"code": "contracting", "name_ar": "مقاولات", "origin": "inventory"},
+    {"code": "import", "name_ar": "استيراد", "origin": "inventory"},
+    {"code": "insurance", "name_ar": "تأمين", "origin": "inventory"},
+    {"code": "information_technology", "name_ar": "تقنية المعلومات", "origin": "inventory"},
+    {"code": "security_safety", "name_ar": "الأمن والسلامة", "origin": "inventory"},
+    {"code": "advertising", "name_ar": "الدعاية والإعلان", "origin": "inventory"},
+    {"code": "training", "name_ar": "التدريب", "origin": "inventory"},
+    {"code": "inspection", "name_ar": "التفتيش", "origin": "inventory"},
+    {"code": "family_services", "name_ar": "الخدمات العائلية", "origin": "prompt"},
+]

@@ -3,7 +3,7 @@ from logging.config import fileConfig
 from alembic import context
 
 from app.core.config import get_settings
-from app.db.base import Base
+from app.db.base import Base, include_object
 from app.db.session import make_engine
 import app.models  # noqa: F401  تسجيل النماذج
 
@@ -19,7 +19,7 @@ def _url() -> str:
 
 def run_migrations_offline() -> None:
     context.configure(url=_url(), target_metadata=target_metadata, literal_binds=True,
-                      render_as_batch=True, dialect_opts={"paramstyle": "named"})
+                      render_as_batch=True, include_object=include_object, dialect_opts={"paramstyle": "named"})
     with context.begin_transaction():
         context.run_migrations()
 
@@ -28,7 +28,8 @@ def run_migrations_online() -> None:
     engine = make_engine(_url())
     try:
         with engine.connect() as connection:
-            context.configure(connection=connection, target_metadata=target_metadata, render_as_batch=True)
+            context.configure(connection=connection, target_metadata=target_metadata, render_as_batch=True,
+                              include_object=include_object)
             with context.begin_transaction():
                 context.run_migrations()
     finally:

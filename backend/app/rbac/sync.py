@@ -4,8 +4,8 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Permission, Role, SystemSetting
-from app.rbac.matrix import DEFAULT_SETTINGS, PERMISSIONS, ROLES
+from app.models import Category, Permission, Role, SystemSetting
+from app.rbac.matrix import DEFAULT_SETTINGS, INITIAL_CATEGORIES, PERMISSIONS, ROLES
 
 
 def sync_rbac(db: Session) -> None:
@@ -27,4 +27,9 @@ def sync_rbac(db: Session) -> None:
         if db.get(SystemSetting, key) is None:  # لا تُستبدل قيمة ضبطتها الإدارة
             db.add(SystemSetting(key=key, value=spec["value"], scope=spec["scope"],
                                  description_ar=spec["description_ar"]))
+    existing = {c.code for c in db.scalars(select(Category))}
+    for i, spec in enumerate(INITIAL_CATEGORIES):
+        if spec["code"] not in existing:  # لا تُستبدل تعديلات الإدارة ولا يُعاد ما حُذف
+            db.add(Category(code=spec["code"], name_ar=spec["name_ar"], origin=spec["origin"],
+                            sort_order=(i + 1) * 10))
     db.commit()
