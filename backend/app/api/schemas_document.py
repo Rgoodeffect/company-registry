@@ -138,6 +138,8 @@ class DocumentOut(BaseModel):
     status: str = ""
     status_ar: str = ""
     days_left: int | None = None
+    company_name: str | None = None
+    company_file_no: str | None = None
 
 
 class RequirementStatus(BaseModel):

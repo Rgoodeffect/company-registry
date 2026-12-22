@@ -1,0 +1,31 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ApiError } from "../api/client";
+
+/** تحميل بيانات مع حالة التحميل والخطأ وإعادة التحميل. يتجاهل الردود المتأخرة لطلبات قديمة. */
+export function useApi<T>(load: () => Promise<T>, deps: unknown[]) {
+  const [data, setData] = useState<T | undefined>();
+  const [error, setError] = useState<ApiError | undefined>();
+  const [loading, setLoading] = useState(true);
+  const seq = useRef(0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const run = useCallback(load, deps);
+  const reload = useCallback(async () => {
+    const my = ++seq.current;
+    setLoading(true);
+    try {
+      const d = await run();
+      if (my === seq.current) {
+        setData(d);
+        setError(undefined);
+      }
+    } catch (e) {
+      if (my === seq.current) setError(e instanceof ApiError ? e : new ApiError(0, String(e)));
+    } finally {
+      if (my === seq.current) setLoading(false);
+    }
+  }, [run]);
+  useEffect(() => {
+    void reload();
+  }, [reload]);
+  return { data, error, loading, reload, setData };
+}

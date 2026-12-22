@@ -74,7 +74,10 @@ services:
     networks: [backend, updates]
 
   nginx:
-    image: nginx:1.27-alpine
+    build:
+      context: ./frontend
+      secrets: [extra_ca]
+    image: company-registry-web:local
     restart: unless-stopped
     depends_on:
       api:
@@ -87,7 +90,6 @@ services:
     volumes:
       - ./deploy/nginx/templates:/etc/nginx/templates:ro
       - ./deploy/nginx/certs:/etc/nginx/certs:ro
-      - ./frontend-placeholder:/usr/share/nginx/html:ro
     networks: [frontend]
 
 volumes:

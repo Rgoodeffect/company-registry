@@ -54,7 +54,10 @@ def _wf_error(e: wf.WorkflowError) -> HTTPException:
 
 def _summary(db: Session, r: RegistrationRequest, names: dict | None = None) -> dict:
     name = (names or {}).get(r.company_id) or db.get(Company, r.company_id).legal_name
-    return {"company_name": name, "status_ar": wf.STATUS_LABELS_AR[r.status]}
+    assignee = db.get(User, r.assigned_to) if r.assigned_to else None
+    return {"company_name": name, "status_ar": wf.STATUS_LABELS_AR[r.status],
+            "assigned_to_username": assignee.username if assignee else None,
+            "assigned_to_name": assignee.full_name if assignee else None}
 
 
 def out(db: Session, r: RegistrationRequest, user: User) -> RequestOut:

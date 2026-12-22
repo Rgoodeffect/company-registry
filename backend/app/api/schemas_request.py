@@ -85,6 +85,8 @@ class RequestSummary(BaseModel):
     status: str
     status_ar: str = ""
     assigned_to: uuid.UUID | None
+    assigned_to_username: str | None = None
+    assigned_to_name: str | None = None
     submitted_at: datetime | None
     decided_at: datetime | None
     created_at: datetime

@@ -370,5 +370,12 @@ def list_documents(status_: str | None = Query(None, alias="status", pattern="^(
     items = db.scalars(select(CompanyDocument).where(*conds)
                        .order_by(CompanyDocument.expiry_date.is_(None), CompanyDocument.expiry_date, CompanyDocument.id)
                        .offset((page - 1) * page_size).limit(page_size))
-    return DocumentPage(items=[out(d, today, window) for d in items], total=total, page=page, page_size=page_size,
-                        today=today)
+    items = list(items)
+    names = {cid: (n, f) for cid, n, f in db.execute(select(Company.id, Company.legal_name, Company.file_no)
+                                                    .where(Company.id.in_({d.company_id for d in items})))}
+    result = []
+    for d in items:
+        o = out(d, today, window)
+        o.company_name, o.company_file_no = names.get(d.company_id, (None, None))
+        result.append(o)
+    return DocumentPage(items=result, total=total, page=page, page_size=page_size, today=today)
