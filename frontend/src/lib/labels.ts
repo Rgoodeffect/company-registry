@@ -32,6 +32,15 @@ export const CERT_STATUS: Record<string, string> = { valid: "سارية", expire
 export const SCAN_STATUS: Record<string, string> = { clean: "سليم", skipped: "لم يُفحص", infected: "مصاب" };
 
 /** لون الشارة حسب الحالة */
+export const IMPORT_OUTCOME: Record<string, string> = {
+  imported: "أُنشئت شركة", skipped_struck: "مشطوب في الأصل", skipped_unregistered: "بانتظار قرار (غير المسجلة)",
+  skipped_already_imported: "مستورد سابقاً", error: "خطأ في السطر",
+};
+const OUTCOME_TONE: Record<string, "ok" | "warn" | "bad" | "info" | "muted"> = {
+  imported: "ok", skipped_unregistered: "warn", skipped_struck: "muted", skipped_already_imported: "info", error: "bad",
+};
+export function outcomeTone(o: string) { return OUTCOME_TONE[o] ?? "muted"; }
+
 export function tone(status: string): "ok" | "warn" | "bad" | "info" | "muted" {
   if (["valid", "verified", "approved", "certificate_issued", "complete", "succeeded", "not_duplicate"].includes(status)) return "ok";
   if (["expiring_soon", "pending_review", "deficient", "under_review", "expiry_unset", "suspended", "open", "running"].includes(status)) return "warn";

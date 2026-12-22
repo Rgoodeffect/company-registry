@@ -20,6 +20,8 @@ import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { NotificationsPage } from "./pages/NotificationsPage";
+import { ImportBatchPage, ImportsPage } from "./pages/ImportsPage";
+import { ImportWizardPage } from "./pages/ImportWizardPage";
 import { ReportsPage } from "./pages/ReportsPage";
 import { RequestDetailPage } from "./pages/RequestDetailPage";
 import { RequestsPage } from "./pages/RequestsPage";
@@ -64,6 +66,9 @@ export default function App() {
         <Route path="certificates/:id" element={<Perm perm="certificates.view"><CertificateDetailPage /></Perm>} />
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="reports" element={<Perm perm="reports.view"><ReportsPage /></Perm>} />
+        <Route path="imports" element={<Perm any={["imports.run", "imports.review", "audit.view"]}><ImportsPage /></Perm>} />
+        <Route path="imports/new" element={<Perm perm="imports.run"><ImportWizardPage /></Perm>} />
+        <Route path="imports/:id" element={<Perm any={["imports.run", "imports.review", "audit.view"]}><ImportBatchPage /></Perm>} />
         <Route path="admin/users" element={<Perm perm="users.view"><UsersPage /></Perm>} />
         <Route path="admin/settings" element={<Perm any={["settings.business", "settings.system"]}><SettingsPage /></Perm>} />
         <Route path="admin/categories" element={<Perm perm="categories.manage"><CategoriesPage /></Perm>} />

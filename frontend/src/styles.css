@@ -154,3 +154,4 @@ table.table { width: 100%; border-collapse: collapse; background: var(--panel); 
   .sidebar, .topbar, .actions, .btn { display: none !important; }
   .content { padding: 0; }
 }
+.table td.mono { white-space: nowrap; }

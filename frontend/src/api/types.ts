@@ -135,3 +135,32 @@ export interface AuditEntry {
   id: number; at: string; actor_username: string | null; action: string; entity_type: string | null;
   entity_id: string | null; outcome: string; details: Record<string, unknown> | null; ip: string | null; hash: string;
 }
+
+// ---------- الاستيراد من الجرد ----------
+export type ImportOutcome = "imported" | "skipped_struck" | "skipped_unregistered" | "skipped_already_imported" | "error";
+export type ImportCounts = Record<ImportOutcome | "total", number> & { duplicate_candidates?: number; with_category?: number };
+export interface ImportHeading {
+  heading: string; count: number; suggested_category: string | null; suggested_category_id: string | null;
+  list_type: string; pages: number[];
+}
+export interface ImportPreviewRow {
+  position: number; key: string; outcome: ImportOutcome; outcome_ar: string; message: string | null;
+  source_page: number | null; list_type: string | null; sheet_heading: string | null; name_as_source: string | null;
+  legal_name: string | null; phones: string[]; historical_note: string | null; category_id: string | null;
+  review_reasons: string[];
+}
+export interface ImportPreview {
+  file_name: string; file_sha256: string; review_file_name: string | null; counts: ImportCounts;
+  headings: ImportHeading[]; rows: ImportPreviewRow[];
+}
+export interface ImportBatchT {
+  id: string; source_document: string; file_name: string; file_sha256: string; review_file_name: string | null;
+  options: { category_mapping: Record<string, string>; mapping_reason: string | null; include_unregistered: boolean; unregistered_reason: string | null };
+  counts: ImportCounts; note: string | null; created_at: string; created_by_username: string | null; created_by_name: string | null;
+}
+export interface ImportRowT {
+  id: string; position: number; key: string; source_page: number | null; list_type: string | null; list_type_ar: string | null;
+  sheet_heading: string | null; name_as_source: string | null; outcome: ImportOutcome; outcome_ar: string; message: string | null;
+  review: Record<string, unknown> | null; company_id: string | null;
+  company: { record_status: string; needs_human_review: boolean; legal_name: string; deleted: boolean; open_duplicates: number } | null;
+}

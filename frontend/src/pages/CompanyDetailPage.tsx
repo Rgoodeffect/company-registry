@@ -12,6 +12,7 @@ import { DUP_REASON, RECORD_STATUS, REQUEST_TYPE } from "../lib/labels";
 import { useApi } from "../lib/useApi";
 
 type Tab = "data" | "documents" | "requests" | "certificates" | "duplicates";
+const TABS: Tab[] = ["data", "documents", "requests", "certificates", "duplicates"];
 
 function NewRequestDialog({ company, onClose }: { company: Company; onClose: () => void }) {
   const nav = useNavigate();
@@ -85,7 +86,8 @@ export function CompanyDetailPage() {
   const nav = useNavigate();
   const loc = useLocation();
   const state = loc.state as { duplicateWarnings?: Duplicate[]; saved?: boolean } | null;
-  const [tab, setTab] = useState<Tab>("data");
+  const initialTab = new URLSearchParams(loc.search).get("tab");
+  const [tab, setTab] = useState<Tab>(TABS.includes(initialTab as Tab) ? (initialTab as Tab) : "data");
   const [dialog, setDialog] = useState<"verify" | "delete" | "restore" | "request" | null>(null);
   const { data: c, error, loading, reload } = useApi(() => api<Company>(`/companies/${id}`), [id]);
   const dups = useApi(() => api<Duplicate[]>(`/companies/${id}/duplicates`), [id]);

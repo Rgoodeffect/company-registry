@@ -14,6 +14,7 @@ const MAIN: NavItem[] = [
   { to: "/certificates", label: "الشهادات", perm: "certificates.view" },
   { to: "/notifications", label: "التنبيهات" },
   { to: "/reports", label: "التقارير", perm: "reports.view" },
+  { to: "/imports", label: "الاستيراد من الجرد", anyPerm: ["imports.run", "imports.review", "audit.view"] },
 ];
 const ADMIN: NavItem[] = [
   { to: "/admin/users", label: "المستخدمون", perm: "users.view" },
