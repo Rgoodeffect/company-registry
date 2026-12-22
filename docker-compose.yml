@@ -19,6 +19,7 @@ services:
     networks: [backend]
 
   api:
+    image: company-registry-api:local
     build:
       context: ./backend
       secrets: [extra_ca]
@@ -46,6 +47,22 @@ services:
       timeout: 3s
       retries: 10
     networks: [backend, frontend]
+
+  # مهمة التنبيهات اليومية (انتهاء المستندات والشهادات). الصورة نفسها، دون منفذ ولا وصول من الخارج.
+  # تعمل بعد أن يطبّق api الترحيلات، وتُشغّل المهمة مرة يومياً بعد ALERTS_RUN_AT بتوقيت طرابلس.
+  scheduler:
+    image: company-registry-api:local
+    restart: unless-stopped
+    env_file: .env
+    entrypoint: ["python", "-m", "app.jobs.alerts", "--loop"]
+    command: []
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    networks: [backend]
 
   # ماسح الفيروسات. يحتاج اتصالاً خارجياً لتحديث التواقيع (freshclam) ونحو 1.5–3 GB من الذاكرة.
   # حتى يجهز (دقيقة أو أكثر عند أول تشغيل) يرد رفع الملفات بـ 503 بدلاً من قبول ملف غير مفحوص.

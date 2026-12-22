@@ -197,3 +197,26 @@ def test_concurrent_revoke_and_replace_only_one_wins(app, db, cert_env):
     with db_session.new_session() as s:
         statuses = sorted(c.status for c in s.query(Certificate))
         assert statuses in (["revoked"], ["issued", "replaced"])
+
+
+def test_concurrent_alert_runs_never_duplicate(as_role, users, db):
+    """6 تشغيلات متوازية للمهمة: تنبيه واحد لكل مستخدم وعتبة."""
+    from datetime import timedelta
+
+    from app.core.time import today_local
+    from app.models import AlertRun, Notification
+    from app.services import alerts
+    from tests.test_alerts import verified_doc
+    clerk, reviewer = as_role("registration_clerk"), as_role("document_reviewer")
+    for i, n in enumerate(["الشروق", "الغروب", "الهلال"]):
+        verified_doc(clerk, reviewer, db, today_local() + timedelta(days=5 + i * 20), name=f"شركة {n} للتجارة")
+
+    def go(_):
+        with db_session.new_session() as s:
+            alerts.run_alerts(s, trigger="manual")
+    assert _run_parallel(6, go) == []
+    with db_session.new_session() as s:
+        assert s.query(Notification).count() == 3 * 3  # 3 مستندات × 3 مستلمين
+        runs = s.query(AlertRun).all()
+        assert len(runs) == 6 and sum(r.created_count for r in runs) == 9
+        assert audit.verify_chain(s)["ok"] is True

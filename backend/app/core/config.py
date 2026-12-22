@@ -40,6 +40,12 @@ class Settings(BaseSettings):
     # العنوان العام للمنظومة كما يراه المستخدم؛ يُطبع في رمز QR للتحقق من الشهادة، مثل https://registry.local
     public_base_url: str | None = Field(None, pattern=r"^https?://[A-Za-z0-9.\-]+(:[0-9]+)?(/[A-Za-z0-9._~\-/]*)?$")
 
+    # وقت تشغيل مهمة التنبيهات اليومية بتوقيت المنظومة (HH:MM)
+    alerts_run_at: str = Field("06:00", pattern=r"^([01][0-9]|2[0-3]):[0-5][0-9]$")
+    # الحد الأقصى لعدد السجلات في تقرير واحد مصدَّر
+    export_max_rows: int = Field(50000, ge=100, le=500000)
+    export_pdf_max_rows: int = Field(1000, ge=100, le=5000)
+
     @model_validator(mode="after")
     def _production_guards(self) -> "Settings":
         if self.app_env == "production":

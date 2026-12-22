@@ -129,12 +129,8 @@ def list_certificates(company_id: uuid.UUID | None = None, request_id: uuid.UUID
         conds.append(Certificate.company_id == company_id)
     if request_id:
         conds.append(Certificate.request_id == request_id)
-    if status_ == "valid":
-        conds += [Certificate.status == "issued", Certificate.expiry_date >= today]
-    elif status_ == "expired":
-        conds += [Certificate.status == "issued", Certificate.expiry_date < today]
-    elif status_:
-        conds.append(Certificate.status == status_)
+    if status_:
+        conds += certsvc.status_conditions(status_, today)
     if expiring_within_days is not None:
         conds += [Certificate.status == "issued", Certificate.expiry_date >= today,
                   Certificate.expiry_date <= today + timedelta(days=expiring_within_days)]

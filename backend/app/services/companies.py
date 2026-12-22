@@ -4,11 +4,11 @@ from __future__ import annotations
 import uuid
 from collections.abc import Iterable
 
-from sqlalchemy import or_, select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.arabic import core_tokens, normalize_ar, normalize_phone
-from app.models import Company, CompanyPhone, DuplicateCandidate
+from app.models import Company, CompanyPhone, DuplicateCandidate, company_categories
 
 AUDITED_FIELDS = (
     "file_no", "legal_name", "trade_name", "name_as_source", "commercial_reg_no", "tax_no", "legal_form",
@@ -97,3 +97,46 @@ def record_duplicates(db: Session, c: Company) -> list[DuplicateCandidate]:
             created.append(dc)
     db.flush()
     return created
+
+
+RECORD_STATUS_LABELS_AR = {"pending_review": "بانتظار المراجعة", "verified": "معتمدة البيانات"}
+
+
+def text_condition(q: str):
+    """شرط البحث النصي الموحد: الاسم (بعد التطبيع العربي، كل الكلمات)، أو رقم الملف/السجل/الضريبي مطابقاً،
+    أو جزء من رقم هاتف (4 أرقام فأكثر). None إن كان النص فارغاً."""
+    if not q or not q.strip():
+        return None
+    text_q = normalize_ar(q)
+    digits = normalize_phone(q)
+    alts = []
+    if text_q:
+        alts.append(and_(*[Company.search_name.contains(t) for t in text_q.split()]))
+    raw = q.strip()
+    alts += [Company.file_no == raw, Company.commercial_reg_no == raw, Company.tax_no == raw]
+    if len(digits) >= 4:
+        alts.append(Company.id.in_(select(CompanyPhone.company_id)
+                                   .where(CompanyPhone.number_normalized.contains(digits))))
+    return or_(*alts)
+
+
+def filter_conditions(*, q=None, category_id=None, record_status=None, needs_review=None, city=None,
+                      has_open_duplicates=None, deleted: bool = False) -> list:
+    conds = [Company.deleted_at.is_not(None) if deleted else Company.deleted_at.is_(None)]
+    tc = text_condition(q)
+    if tc is not None:
+        conds.append(tc)
+    if category_id:
+        conds.append(Company.id.in_(select(company_categories.c.company_id)
+                                    .where(company_categories.c.category_id == category_id)))
+    if record_status:
+        conds.append(Company.record_status == record_status)
+    if needs_review is not None:
+        conds.append(Company.needs_human_review.is_(needs_review))
+    if city:
+        conds.append(Company.city == city.strip())
+    if has_open_duplicates is not None:
+        open_ids = select(DuplicateCandidate.company_a_id).where(DuplicateCandidate.status == "open").union(
+            select(DuplicateCandidate.company_b_id).where(DuplicateCandidate.status == "open"))
+        conds.append(Company.id.in_(open_ids) if has_open_duplicates else Company.id.not_in(open_ids))
+    return conds

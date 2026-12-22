@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from sqlalchemy.orm.exc import StaleDataError
@@ -11,10 +11,9 @@ from sqlalchemy.orm.exc import StaleDataError
 from app.api.deps import request_ctx, require
 from app.api.schemas_company import (CompanyCreate, CompanyOut, CompanyPage, CompanyUpdate, CompanyWrite, DeleteIn,
                                      DuplicateOut, VersionIn)
-from app.core.arabic import normalize_ar, normalize_phone
 from app.core.time import utcnow
 from app.db.session import get_db
-from app.models import Category, Company, CompanyPhone, DuplicateCandidate, User, company_categories
+from app.models import Category, Company, DuplicateCandidate, User
 from app.services import audit
 from app.services import companies as svc
 
@@ -98,32 +97,9 @@ def search_companies(request: Request, q: str | None = Query(None, max_length=20
                      db: Session = Depends(get_db), user: User = Depends(require("companies.view"))):
     if deleted and "companies.delete" not in user.permission_codes:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "لا تملك صلاحية عرض الشركات المحذوفة")
-    conds = [Company.deleted_at.is_not(None) if deleted else Company.deleted_at.is_(None)]
-    if q and q.strip():
-        text_q = normalize_ar(q)
-        digits = normalize_phone(q)
-        alts = []
-        if text_q:
-            alts.append(and_(*[Company.search_name.contains(t) for t in text_q.split()]))
-        raw = q.strip()
-        alts += [Company.file_no == raw, Company.commercial_reg_no == raw, Company.tax_no == raw]
-        if len(digits) >= 4:
-            alts.append(Company.id.in_(select(CompanyPhone.company_id)
-                                       .where(CompanyPhone.number_normalized.contains(digits))))
-        conds.append(or_(*alts))
-    if category_id:
-        conds.append(Company.id.in_(select(company_categories.c.company_id)
-                                    .where(company_categories.c.category_id == category_id)))
-    if record_status:
-        conds.append(Company.record_status == record_status)
-    if needs_review is not None:
-        conds.append(Company.needs_human_review.is_(needs_review))
-    if city:
-        conds.append(Company.city == city.strip())
-    if has_open_duplicates is not None:
-        open_ids = select(DuplicateCandidate.company_a_id).where(DuplicateCandidate.status == "open").union(
-            select(DuplicateCandidate.company_b_id).where(DuplicateCandidate.status == "open"))
-        conds.append(Company.id.in_(open_ids) if has_open_duplicates else Company.id.not_in(open_ids))
+    conds = svc.filter_conditions(q=q, category_id=category_id, record_status=record_status,
+                                  needs_review=needs_review, city=city, has_open_duplicates=has_open_duplicates,
+                                  deleted=deleted)
     total = db.scalar(select(func.count(Company.id)).where(*conds)) or 0
     order = {"name": Company.legal_name, "-updated": Company.updated_at.desc(), "file_no": Company.file_no}[sort]
     items = list(db.scalars(select(Company).where(*conds).order_by(order, Company.id)

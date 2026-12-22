@@ -89,6 +89,15 @@ def display_status(cert: Certificate, today: date | None = None) -> str:
     return "expired" if cert.expiry_date < (today or today_local()) else "valid"
 
 
+def status_conditions(status: str, today: date) -> list:
+    """شروط SQL مكافئة لـ display_status."""
+    if status == "valid":
+        return [Certificate.status == "issued", Certificate.expiry_date >= today]
+    if status == "expired":
+        return [Certificate.status == "issued", Certificate.expiry_date < today]
+    return [Certificate.status == status]
+
+
 def current_valid(db: Session, company_id: uuid.UUID, today: date | None = None) -> Certificate | None:
     today = today or today_local()
     return db.scalars(select(Certificate).where(

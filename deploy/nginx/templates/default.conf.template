@@ -3,6 +3,8 @@ limit_req_zone $binary_remote_addr zone=login:10m rate=10r/m;
 limit_req_zone $binary_remote_addr zone=api:10m rate=20r/s;
 # التحقق من الشهادات قد يُفتح لغير المسجلين (قرار إداري): حد أشد
 limit_req_zone $binary_remote_addr zone=verify:10m rate=30r/m;
+# التقارير والتصدير (توليد PDF/Excel مكلف): حد أشد
+limit_req_zone $binary_remote_addr zone=reports:10m rate=20r/m;
 limit_req_status 429;
 
 server {
@@ -38,6 +40,12 @@ server {
 
     location /api/verify/ {
         limit_req zone=verify burst=10 nodelay;
+        proxy_pass http://api:8000;
+        include /etc/nginx/templates/proxy_params.inc;
+    }
+
+    location /api/reports/ {
+        limit_req zone=reports burst=10 nodelay;
         proxy_pass http://api:8000;
         include /etc/nginx/templates/proxy_params.inc;
     }

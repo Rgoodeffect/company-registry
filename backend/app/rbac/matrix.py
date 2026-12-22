@@ -11,7 +11,7 @@ PERMISSIONS: dict[str, str] = {
     "users.view": "عرض المستخدمين",
     "users.manage": "إدارة المستخدمين والأدوار",
     "settings.system": "إدارة الإعدادات التقنية",
-    "settings.business": "إدارة إعدادات العمل (مدة الصلاحية، عتبات التنبيه)",
+    "settings.business": "إدارة إعدادات العمل (مدة الصلاحية، عتبات التنبيه) وتشغيل التنبيهات يدوياً",
     "audit.view": "عرض سجل التدقيق",
     # القواميس
     "categories.manage": "إدارة التصنيفات",
@@ -121,6 +121,13 @@ DEFAULT_SETTINGS: dict[str, dict] = {
     "alerts.thresholds_days": {
         "value": [90, 60, 30, 15, 7], "scope": "business",
         "description_ar": "عتبات التنبيه قبل انتهاء المستندات والشهادات (بالأيام).",
+    },
+    "alerts.recipient_roles": {
+        "value": {"document_expiry": ["registration_clerk", "document_reviewer", "department_manager"],
+                  "certificate_expiry": ["certificate_issuer", "department_manager"]},
+        "scope": "business",
+        "description_ar": "الأدوار التي تصلها تنبيهات انتهاء المستندات (document_expiry) والشهادات "
+                          "(certificate_expiry). اقتراح مبدئي يُعتمد بقرار إداري.",
     },
     "workflow.enforce_separation_of_duties": {
         "value": True, "scope": "business",

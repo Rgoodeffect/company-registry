@@ -38,6 +38,14 @@ def _validate(key: str, value):
                 or len(set(value)) != len(value)):
             raise ValueError("قائمة أيام فريدة بين 1 و365")
         value = sorted(value, reverse=True)
+    elif key == "alerts.recipient_roles":
+        from app.models.notification import NOTIFICATION_KINDS
+        from app.rbac.matrix import ROLES
+        if (not isinstance(value, dict) or set(value) != set(NOTIFICATION_KINDS)
+                or any(not isinstance(v, list) or any(r not in ROLES for r in v) or len(set(v)) != len(v)
+                       for v in value.values())):
+            raise ValueError("كائن بالمفتاحين document_expiry وcertificate_expiry، وقيمة كل منهما قائمة "
+                             "رموز أدوار موجودة دون تكرار")
     elif key == "workflow.enforce_separation_of_duties":
         if not isinstance(value, bool):
             raise ValueError("القيمة true أو false")
