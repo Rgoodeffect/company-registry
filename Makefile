@@ -1,4 +1,4 @@
-.PHONY: venv test test-pg run migrate seed-rbac up down logs cert web-install web web-test web-build web-e2e
+.PHONY: backup restore-test integrity ops-check venv test test-pg run migrate seed-rbac up down logs cert web-install web web-test web-build web-e2e
 
 venv:
 	cd backend && python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
@@ -46,3 +46,16 @@ web-build:
 # يتطلب البيئة الافتراضية للخادم الخلفي مفعّلة (أو python فيه المتطلبات)
 web-e2e:
 	cd frontend && PATH="$(CURDIR)/backend/.venv/bin:$$PATH" bash e2e/run.sh
+
+# التشغيل (على الخادم، من مجلد المشروع). انظر docs/03-دليل-التشغيل.md
+backup:
+	docker compose exec backup /backup/backup.sh
+
+restore-test:
+	./deploy/backup/compose-restore-test.sh
+
+integrity:
+	docker compose exec api python -m app.cli check-integrity
+
+ops-check:
+	./deploy/scripts/ops-check.sh

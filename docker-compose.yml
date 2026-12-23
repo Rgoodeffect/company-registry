@@ -1,7 +1,15 @@
 name: company-registry
 
+# سجلات الحاويات: حد للحجم والعدد كي لا تملأ القرص (docker compose logs يقرؤها)
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
 services:
   db:
+    logging: *logging
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
@@ -19,6 +27,7 @@ services:
     networks: [backend]
 
   api:
+    logging: *logging
     image: company-registry-api:local
     build:
       context: ./backend
@@ -51,6 +60,7 @@ services:
   # مهمة التنبيهات اليومية (انتهاء المستندات والشهادات). الصورة نفسها، دون منفذ ولا وصول من الخارج.
   # تعمل بعد أن يطبّق api الترحيلات، وتُشغّل المهمة مرة يومياً بعد ALERTS_RUN_AT بتوقيت طرابلس.
   scheduler:
+    logging: *logging
     image: company-registry-api:local
     restart: unless-stopped
     env_file: .env
@@ -67,13 +77,60 @@ services:
   # ماسح الفيروسات. يحتاج اتصالاً خارجياً لتحديث التواقيع (freshclam) ونحو 1.5–3 GB من الذاكرة.
   # حتى يجهز (دقيقة أو أكثر عند أول تشغيل) يرد رفع الملفات بـ 503 بدلاً من قبول ملف غير مفحوص.
   clamav:
+    logging: *logging
     image: clamav/clamav:1.4
     restart: unless-stopped
     volumes:
       - clamdb:/var/lib/clamav
     networks: [backend, updates]
 
+  # النسخ الاحتياطي اليومي: pg_dump + أرشيف المرفقات والشهادات + manifest + بصمات SHA-256.
+  # الصورة نفسها التي تشغّل القاعدة، فإصدار pg_dump يطابق الخادم. المرفقات للقراءة فقط هنا.
+  # النسخ في مجلد على المضيف (BACKUP_HOST_DIR) لتُنسخ منه إلى خارج الخادم. انظر docs/03-دليل-التشغيل.md
+  backup:
+    logging: *logging
+    image: postgres:16-alpine
+    restart: unless-stopped
+    entrypoint: ["/backup/scheduler.sh"]
+    environment: &backup_env
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      UPLOADS_DIR: /data/uploads
+      BACKUP_DIR: /backups
+      BACKUP_RUN_AT: ${BACKUP_RUN_AT:-02:30}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      BACKUP_KEEP_MIN: ${BACKUP_KEEP_MIN:-7}
+      TZ: Africa/Tripoli
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./deploy/backup:/backup:ro
+      - uploads:/data/uploads:ro
+      - ${BACKUP_HOST_DIR:-./backups}:/backups
+    security_opt: ["no-new-privileges:true"]
+    networks: [backend]
+
+  # أدوات الاستعادة وتجربتها (لا تعمل دائماً): docker compose run --rm backup-tools /backup/restore.sh …
+  # المرفقات هنا قابلة للكتابة لأن الاستعادة تكتبها.
+  backup-tools:
+    image: postgres:16-alpine
+    profiles: ["tools"]
+    entrypoint: []
+    environment: *backup_env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./deploy/backup:/backup:ro
+      - uploads:/data/uploads
+      - ${BACKUP_HOST_DIR:-./backups}:/backups
+    networks: [backend]
+
   nginx:
+    logging: *logging
     build:
       context: ./frontend
       secrets: [extra_ca]
@@ -90,6 +147,7 @@ services:
     volumes:
       - ./deploy/nginx/templates:/etc/nginx/templates:ro
       - ./deploy/nginx/certs:/etc/nginx/certs:ro
+      - ./deploy/nginx/acme:/var/www/acme:ro
     networks: [frontend]
 
 volumes:
